@@ -37,8 +37,11 @@ const ASSET_LABEL = {
 export const LANGS = ['en', 'ur'];
 export const CHANNELS = ['sms', 'voice'];
 export const REQUIRED_CONFIRMATIONS = [
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   { id: 'content_matches_sources', label: 'Content matches the sources' },
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   { id: 'targets_correct', label: 'Target communities are correct' },
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   { id: 'exercise_label_present', label: 'Exercise label is present' },
 ];
 export const VERIFY_CAVEATS = [

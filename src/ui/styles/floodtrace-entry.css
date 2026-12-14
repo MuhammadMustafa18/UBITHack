@@ -1,0 +1,140 @@
+/* Entry screens extend the incumbent map dashboard palette and controls. */
+.ft-entry-visible > :not(#floodtrace-entry):not(script):not(style):not(link) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#floodtrace-entry {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: var(--sc-background);
+  color: var(--cohere-ink);
+  font-family: var(--font-body);
+  overflow: auto;
+}
+#floodtrace-entry[hidden] {
+  display: none;
+}
+.ft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 4vw;
+  background: var(--sc-card);
+  border-bottom: 1px solid var(--cohere-hairline);
+}
+.ft-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 20px var(--font-display);
+  color: var(--cohere-green);
+  text-decoration: none;
+}
+.ft-brand span {
+  font-size: 14px;
+  color: var(--sc-muted-foreground);
+}
+.ft-header > span {
+  font-size: 13px;
+}
+.ft-welcome {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 28px 32px;
+}
+.ft-welcome h1 {
+  margin: 0 0 22px;
+  font: 600 clamp(32px, 4vw, 56px)/1.12 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--cohere-green);
+}
+.ft-welcome > p {
+  max-width: 72ch;
+  line-height: 1.7;
+}
+.ft-welcome nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 46px;
+}
+.ft-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid var(--cohere-hairline);
+  border-radius: var(--sc-radius-sm);
+  background: var(--sc-card);
+  color: var(--cohere-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ft-button:hover {
+  background: var(--cohere-pale-green);
+}
+.ft-button.ft-primary {
+  background: var(--cohere-green);
+  color: var(--sc-primary-foreground);
+  border-color: var(--cohere-green);
+}
+.ft-primary:hover {
+  background: var(--cohere-green-dark);
+}
+.ft-journey {
+  padding: 26px;
+  border: 1px solid var(--cohere-hairline);
+  border-radius: var(--radius-card);
+  background: var(--sc-card);
+}
+.ft-journey h2 {
+  margin: 0 0 24px;
+  font: 600 24px var(--font-display);
+}
+.ft-journey ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
+}
+.ft-journey li {
+  line-height: 1.5;
+}
+.ft-journey li span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--sc-muted-foreground);
+}
+.ft-limit {
+  font-size: 13px;
+  margin-top: 24px;
+}
+.ft-button:focus-visible,
+#floodtrace-entry a:focus-visible,
+.gmaps-nav-btn:focus-visible {
+  outline: 3px solid var(--cohere-action-blue);
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .ft-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ft-brand {
+    font-size: 17px;
+  }
+  .ft-welcome {
+    padding: 32px 18px;
+  }
+  .ft-journey ol {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

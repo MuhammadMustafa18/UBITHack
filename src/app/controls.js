@@ -55,6 +55,8 @@ export function createApplicationControls({
     });
   }
   defer(() => floodSimulationEngine.exit());
+  defer(() => simulationBarUI.destroy());
+  defer(() => googleMapsUI.destroy());
 
   // Weather & cockpit GPU passes stripped for lightweight, high-performance execution
   const weatherEffects = null;

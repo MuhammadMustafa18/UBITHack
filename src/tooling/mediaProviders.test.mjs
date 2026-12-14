@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+  readFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { cctvProxy } from '../../server/providers/cctv.js';
+import { DEFAULT_CCTV_SOURCE_FILE } from '../../server/providers/cctv/constants.js';
 import { radioBrowserProxy } from '../../server/providers/radio.js';
 import { localProviderPlugins } from '../../server/providers/local.js';
 
@@ -35,7 +42,7 @@ function fixture(t, id) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(path.join(root, 'config'));
   writeFileSync(
-    path.join(root, 'config/cctv_sources.austin.json'),
+    path.join(root, DEFAULT_CCTV_SOURCE_FILE),
     JSON.stringify([
       {
         id,
@@ -68,6 +75,22 @@ function isolate(t) {
     throw Error('fixture must not fetch');
   });
 }
+
+test('Pakistan camera fixtures disclose synthetic provenance without agency claims', () => {
+  const fixtures = JSON.parse(
+    readFileSync(
+      new URL('../../config/cctv_sources.pakistan.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  assert.ok(fixtures.length > 0);
+  for (const camera of fixtures) {
+    assert.equal(camera.feedType, 'synthetic');
+    assert.equal(camera.provider, 'Illustrative camera position');
+    assert.equal(camera.url, undefined);
+    assert.equal(camera.license, 'Illustrative fixture data');
+  }
+});
 
 test('CCTV instances resolve their own application source root and isolate catalogs and health', async (t) => {
   isolate(t);
@@ -156,7 +179,7 @@ test('a failed CCTV media fetch reports a fixed health message, not the error te
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(path.join(root, 'config'));
   writeFileSync(
-    path.join(root, 'config/cctv_sources.austin.json'),
+    path.join(root, DEFAULT_CCTV_SOURCE_FILE),
     JSON.stringify([
       {
         id: 'leaky',

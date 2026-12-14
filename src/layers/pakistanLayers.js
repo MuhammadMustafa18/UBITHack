@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module layers/pakistanLayers
  * @description Manages 3D Map Labels, Population Density Heatmaps,
@@ -303,6 +304,7 @@ export const RELIEF_RESOURCES = [
     lon: 73.08,
     radiusM: 28000,
     assets: '24x Mi-17 Heavy Lift & Bell 412 Rescue Squadrons',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'ACTIVE AIR BRIDGE',
     color: '#00e676',
   },
@@ -314,6 +316,7 @@ export const RELIEF_RESOURCES = [
     lon: 71.42,
     radiusM: 32000,
     assets: '60 Rescue Flotillas, 40k Food Rations, 18 Aircraft',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'FORWARD LOGISTICS CENTER',
     color: '#00e676',
   },
@@ -325,6 +328,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.45,
     radiusM: 35000,
     assets: 'C-130 Hercules Staging & High-Water Amphibious Force',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'SUPER-FLOOD STAGING',
     color: '#00e676',
   },
@@ -336,6 +340,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.86,
     radiusM: 25000,
     assets: '140 Evacuation Boats, Dive Teams, Water Ambulances',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'WATER SURFACE COMMAND',
     color: '#00e5ff',
   },
@@ -347,6 +352,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.36,
     radiusM: 28000,
     assets: '55,000 Emergency Tents, Mobile Water Filtration Rigs',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'LOWER SINDH STOCKPILE',
     color: '#00e676',
   },
@@ -358,6 +364,7 @@ export const RELIEF_RESOURCES = [
     lon: 71.99,
     radiusM: 20000,
     assets: '350 Bed Field Hospital & Epidemic Control Unit',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'EMERGENCY MEDICAL',
     color: '#ff9100',
   },
@@ -369,6 +376,7 @@ export const RELIEF_RESOURCES = [
     lon: 66.97,
     radiusM: 30000,
     assets: 'Torrent Rapid Assessment & Satellite Uplink Post',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'PROVINCIAL COMMAND',
     color: '#00e676',
   },
@@ -391,8 +399,7 @@ export class PakistanLayersManager {
 
   _init() {
     this._createLabels();
-    this._createPopulationHeatmap();
-    this._createResourceHeatmap();
+    // Optional entities are created only on first activation.
   }
 
   // 1. Labels
@@ -410,7 +417,7 @@ export class PakistanLayersManager {
             ? Cesium.Color.fromCssColorString('#ea4335')
             : Cesium.Color.WHITE;
 
-      const ent = this.viewer.entities.add({
+      const ent = addWorldTextEntity(this.viewer, {
         name: `Label: ${lm.name}`,
         position: Cesium.Cartesian3.fromDegrees(lm.lon, lm.lat, 25),
         show: this.labelsVisible,
@@ -422,34 +429,7 @@ export class PakistanLayersManager {
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.4),
         },
-        label: {
-          text: lm.name,
-          font:
-            isDamOrBarrage || isGlacier || isHotspot
-              ? '600 12.5px "Google Sans", "Segoe UI", Roboto, sans-serif'
-              : '500 11.5px "Google Sans", "Segoe UI", Roboto, sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#202124'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor: isHotspot
-            ? Cesium.Color.fromCssColorString('#c62828').withAlpha(0.82)
-            : isGlacier
-              ? Cesium.Color.fromCssColorString('#00838f').withAlpha(0.82)
-              : isDamOrBarrage
-                ? Cesium.Color.fromCssColorString('#0d47a1').withAlpha(0.82)
-                : Cesium.Color.fromCssColorString('#212121').withAlpha(0.75),
-          backgroundPadding: new Cesium.Cartesian2(6, 4),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -11),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.45),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
-            0.0,
-            5.0e6,
-          ),
-        },
+        worldText: { text: lm.name },
       });
 
       this._labelEntities.push(ent);
@@ -480,7 +460,7 @@ export class PakistanLayersManager {
 
       // Metric center pin label
       const [cLat, cLon] = zone.center;
-      const labelEnt = this.viewer.entities.add({
+      const labelEnt = addWorldTextEntity(this.viewer, {
         name: `Pop Metric: ${zone.name}`,
         position: Cesium.Cartesian3.fromDegrees(cLon, cLat, 80),
         show: this.populationVisible,
@@ -491,22 +471,7 @@ export class PakistanLayersManager {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `👥 ${zone.name}\n${zone.population}`,
-          font: 'bold 12px "Google Sans", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#202124'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#212121').withAlpha(0.85),
-          backgroundPadding: new Cesium.Cartesian2(7, 4),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -12),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 4.5e6, 0.45),
-        },
+        worldText: { text: `👥 ${zone.name}\n${zone.population}` },
       });
       this._populationEntities.push(labelEnt);
     }
@@ -535,7 +500,7 @@ export class PakistanLayersManager {
       this._resourceEntities.push(zoneEnt);
 
       // Central depot marker
-      const markerEnt = this.viewer.entities.add({
+      const markerEnt = addWorldTextEntity(this.viewer, {
         name: `Asset Marker: ${res.name}`,
         position: Cesium.Cartesian3.fromDegrees(res.lon, res.lat, 60),
         show: this.resourcesVisible,
@@ -546,22 +511,7 @@ export class PakistanLayersManager {
           outlineWidth: 3,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `🛡️ ${res.name}\n${res.assets}\n[${res.status}]`,
-          font: 'bold 11.5px "Google Sans", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#1b5e20'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#0a3614').withAlpha(0.88),
-          backgroundPadding: new Cesium.Cartesian2(8, 5),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -14),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 4.5e6, 0.45),
-        },
+        worldText: { text: `🛡️ ${res.name}\n${res.assets}\n[${res.status}]` },
       });
       this._resourceEntities.push(markerEnt);
     }
@@ -575,6 +525,8 @@ export class PakistanLayersManager {
   }
 
   setPopulationVisible(visible) {
+    if (visible && !this._populationEntities.length)
+      this._createPopulationHeatmap();
     this.populationVisible = !!visible;
     for (const ent of this._populationEntities) {
       ent.show = this.populationVisible;
@@ -582,6 +534,8 @@ export class PakistanLayersManager {
   }
 
   setResourcesVisible(visible) {
+    if (visible && !this._resourceEntities.length)
+      this._createResourceHeatmap();
     this.resourcesVisible = !!visible;
     for (const ent of this._resourceEntities) {
       ent.show = this.resourcesVisible;

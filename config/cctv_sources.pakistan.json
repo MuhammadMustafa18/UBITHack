@@ -4,7 +4,7 @@
     "name": "Tarbela Dam - Spillway Discharge Gates",
     "city": "Tarbela",
     "cityId": "tarbela",
-    "provider": "WAPDA / NDMA Telemetry",
+    "provider": "Illustrative camera position",
     "lat": 34.1436,
     "lon": 72.7011,
     "headingDeg": 195,
@@ -16,7 +16,7 @@
     "groundElevationM": 472,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -24,7 +24,7 @@
     "name": "Tarbela Reservoir - Gauge Tower & Embankment",
     "city": "Tarbela",
     "cityId": "tarbela",
-    "provider": "WAPDA Water Wing",
+    "provider": "Illustrative camera position",
     "lat": 34.155,
     "lon": 72.692,
     "headingDeg": 160,
@@ -36,7 +36,7 @@
     "groundElevationM": 475,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -44,7 +44,7 @@
     "name": "Warsak Dam - Powerhouse & Kabul River Inflow",
     "city": "Peshawar",
     "cityId": "peshawar",
-    "provider": "WAPDA Hydro Telemetry",
+    "provider": "Illustrative camera position",
     "lat": 34.1683,
     "lon": 71.3934,
     "headingDeg": 85,
@@ -56,7 +56,7 @@
     "groundElevationM": 420,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -64,7 +64,7 @@
     "name": "Nowshera GT Road Bridge - Kabul River Gauge",
     "city": "Nowshera",
     "cityId": "nowshera",
-    "provider": "KP Irrigation / Rescue 1122",
+    "provider": "Illustrative camera position",
     "lat": 34.0153,
     "lon": 71.9752,
     "headingDeg": 345,
@@ -76,7 +76,7 @@
     "groundElevationM": 288,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -84,7 +84,7 @@
     "name": "Nowshera Ring Bund - Flood Wall Sector 4",
     "city": "Nowshera",
     "cityId": "nowshera",
-    "provider": "Rescue 1122 Flood Ops",
+    "provider": "Illustrative camera position",
     "lat": 34.0089,
     "lon": 71.9921,
     "headingDeg": 310,
@@ -96,7 +96,7 @@
     "groundElevationM": 286,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -104,7 +104,7 @@
     "name": "Charsadda River Confluence - Swat & Kabul",
     "city": "Charsadda",
     "cityId": "charsadda",
-    "provider": "KP Irrigation / PDMA",
+    "provider": "Illustrative camera position",
     "lat": 34.1481,
     "lon": 71.7394,
     "headingDeg": 140,
@@ -116,7 +116,7 @@
     "groundElevationM": 298,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -124,7 +124,7 @@
     "name": "Attock Gorge Bridge - Indus Confluence",
     "city": "Attock",
     "cityId": "attock",
-    "provider": "Pakistan Railways / NHA",
+    "provider": "Illustrative camera position",
     "lat": 33.8764,
     "lon": 72.2347,
     "headingDeg": 260,
@@ -136,7 +136,7 @@
     "groundElevationM": 275,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NHA Motorway Transport Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -144,7 +144,7 @@
     "name": "Chashma Barrage - Left Marginal Bund",
     "city": "Chashma",
     "cityId": "chashma",
-    "provider": "Punjab Irrigation Department",
+    "provider": "Illustrative camera position",
     "lat": 32.4339,
     "lon": 71.3789,
     "headingDeg": 210,
@@ -156,7 +156,7 @@
     "groundElevationM": 195,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Punjab Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -164,7 +164,7 @@
     "name": "Taunsa Barrage - Sluice Gates & Spillway",
     "city": "Taunsa",
     "cityId": "taunsa",
-    "provider": "Punjab Irrigation Department",
+    "provider": "Illustrative camera position",
     "lat": 30.7042,
     "lon": 70.8481,
     "headingDeg": 175,
@@ -176,7 +176,7 @@
     "groundElevationM": 137,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Punjab Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -184,7 +184,7 @@
     "name": "Guddu Barrage - Upper Sindh Intake",
     "city": "Guddu",
     "cityId": "guddu",
-    "provider": "Sindh Irrigation Department",
+    "provider": "Illustrative camera position",
     "lat": 28.4239,
     "lon": 69.7025,
     "headingDeg": 190,
@@ -196,7 +196,7 @@
     "groundElevationM": 75,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -204,7 +204,7 @@
     "name": "Sukkur Barrage - 66 Sluice Gates Spillage",
     "city": "Sukkur",
     "cityId": "sukkur",
-    "provider": "Sindh Irrigation Department",
+    "provider": "Illustrative camera position",
     "lat": 27.7053,
     "lon": 68.8574,
     "headingDeg": 15,
@@ -216,7 +216,7 @@
     "groundElevationM": 58,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -224,7 +224,7 @@
     "name": "Sukkur Lansdowne Bridge - Indus Water Clearance",
     "city": "Sukkur",
     "cityId": "sukkur",
-    "provider": "Pakistan Railways / NHA",
+    "provider": "Illustrative camera position",
     "lat": 27.701,
     "lon": 68.868,
     "headingDeg": 280,
@@ -236,7 +236,7 @@
     "groundElevationM": 60,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NHA Motorway Transport Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -244,7 +244,7 @@
     "name": "Kotri Barrage - Lower Indus Delta Spillway",
     "city": "Hyderabad",
     "cityId": "hyderabad",
-    "provider": "Sindh Irrigation Department",
+    "provider": "Illustrative camera position",
     "lat": 25.4389,
     "lon": 68.3142,
     "headingDeg": 200,
@@ -256,7 +256,7 @@
     "groundElevationM": 21,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -264,7 +264,7 @@
     "name": "Nullah Lai - Gawalmandi Bridge Flash Flood Cam",
     "city": "Rawalpindi",
     "cityId": "rawalpindi",
-    "provider": "WASA / PMD Early Warning",
+    "provider": "Illustrative camera position",
     "lat": 33.598,
     "lon": 73.061,
     "headingDeg": 310,
@@ -276,7 +276,7 @@
     "groundElevationM": 505,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "WASA Flash Flood Warning System",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   }
 ]

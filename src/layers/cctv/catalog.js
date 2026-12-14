@@ -63,7 +63,7 @@ export function createCatalog({ state: layerState, services, parts, source }) {
         name: seed.label,
         cityId: seed.cityId,
         city: city.name,
-        provider: 'OSM Camera Grid',
+        provider: 'Illustrative camera position', // i18n-ignore: seed provenance, not a live provider
         sourceKind: 'seed',
         feedType: 'image',
         feedConfigured: false,

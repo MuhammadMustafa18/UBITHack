@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 import * as Cesium from 'cesium';
 import { escapeHtml } from './countryThreatPolygons.js';
 import {
@@ -38,6 +39,7 @@ export class CorridorResponsePanel {
     this.container = document.createElement('div');
     this.container.id = 'corridor-response-panel';
     this.container.className = 'corridor-panel hidden';
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.container.innerHTML = `
       <div class="corridor-panel-header">
         <span class="corridor-panel-title">Response · Swat–Kabul corridor</span>
@@ -144,7 +146,8 @@ export class CorridorResponsePanel {
     const scenario = this._scenario();
     if (!scenario) {
       this._clearMarkers();
-      this.body.innerHTML = `<p class="corridor-muted">Select the <strong>Swat–Kabul (Real)</strong> scenario to use staging, alerts and the 2022 check.</p>`;
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
+      this.body.innerHTML = `<p class="corridor-muted">Select the <strong>Swat–Kabul Riverine</strong> scenario to use staging, alerts and the 2022 comparison.</p>`;
       return;
     }
     this._ensureFacilities();
@@ -189,6 +192,7 @@ export class CorridorResponsePanel {
         </div>`,
       )
       .join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <p class="corridor-muted">Suggestions only. Assets are synthetic DEMO units; roads and bridges not confirmed passable.</p>
       ${items || '<p class="corridor-muted">No high-band community has an open arrival window of 2 h or more, or no asset is available.</p>'}
@@ -226,6 +230,7 @@ export class CorridorResponsePanel {
         </label>`,
       )
       .join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <p class="corridor-muted">Pick communities to watch, then draft a warning. Drafts are built from reviewed templates; nothing is sent.</p>
       ${rows || '<p class="corridor-muted">No high or medium band community has an open window.</p>'}
@@ -258,6 +263,7 @@ export class CorridorResponsePanel {
           <span>${escapeHtml(c.label)}</span>
         </label>`,
     ).join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <div class="corridor-status">Status: <strong>${draft.status.toUpperCase()}</strong> · drafted at T+${fmtH(draft.draftedAtH)} h${draft.decidedAtH != null ? ` · decided at T+${fmtH(draft.decidedAtH)} h` : ''}</div>
       <div class="corridor-meta">Targets: ${draft.facts.communities.map(escapeHtml).join(', ')}${draft.facts.stagingSite ? ` · staging site: ${escapeHtml(draft.facts.stagingSite)}` : ''}</div>
@@ -283,6 +289,7 @@ export class CorridorResponsePanel {
     const box = this.body.querySelector('[data-checks]');
     if (!box || !this.draft) return;
     this.draft.checks = runChecks(this.draft.facts, this.draft.texts);
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     box.innerHTML = `
       <div class="corridor-card-title">Guardrail checks</div>
       <ul class="corridor-list">
@@ -380,6 +387,7 @@ export class CorridorResponsePanel {
       const btn = this.body.querySelector('[data-action="draft"]');
       if (btn) {
         btn.disabled = this.selected.size === 0;
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         btn.textContent = `Draft warning (${this.selected.size})`;
       }
     } else if (confirm && this.draft?.status === 'draft') {
@@ -405,7 +413,7 @@ export class CorridorResponsePanel {
     if (!this.viewer?.entities) return;
     for (const s of staging) {
       this._entities.push(
-        this.viewer.entities.add({
+        addWorldTextEntity(this.viewer, {
           name: `Staging suggestion - ${s.site.name}`,
           position: Cesium.Cartesian3.fromDegrees(s.site.lon, s.site.lat),
           point: {
@@ -416,20 +424,8 @@ export class CorridorResponsePanel {
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
-          label: {
+          worldText: {
             text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities`,
-            font: '600 12px "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-            fillColor: Cesium.Color.WHITE,
-            outlineColor: Cesium.Color.fromCssColorString('#1e2124'),
-            outlineWidth: 3,
-            showBackground: true,
-            backgroundColor:
-              Cesium.Color.fromCssColorString('#5f4b00').withAlpha(0.85),
-            verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-            pixelOffset: new Cesium.Cartesian2(0, -16),
-            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
         }),
       );

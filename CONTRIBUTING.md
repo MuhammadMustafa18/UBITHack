@@ -1,14 +1,14 @@
-# Contributing to God's Eye View
+# Contributing to FloodTrace Pakistan / Agaahi
 
-Thanks for being here. God's Eye View is an open foundation for live spatial intelligence in the browser, and it gets better when more people run it, break it, and extend it.
+FloodTrace Pakistan / Agaahi builds on the God's Eye View geospatial foundation. Contributions should preserve the existing map and provider contracts and keep modeled scenarios and practice responses clearly identified.
 
 ## Getting set up
 
 Use Node.js 24.14.x or 26.x (also enforced by `package.json`).
 
 ```bash
-git clone https://github.com/bilawalsidhu/gods-eye-view.git
-cd gods-eye-view
+git clone https://github.com/AaqibZahid/FloodTrace-Pakistan.git
+cd FloodTrace-Pakistan
 nvm install 24.14.0
 nvm use 24.14.0
 npm install
@@ -63,12 +63,11 @@ runtime reference either way. `scripts/qa-l9-matrix.mjs` aggregates the broader
 release-candidate checks and selected harnesses; it does not replace the focused
 gate for the feature you changed.
 
-> **CI does not cover this for you.** The workflow runs the setup policy
-> checks, the formatting and package-boundary checks, the unit suite and the
-> production build, plus a Windows onboarding job. It runs neither
-> `npm run test:track` nor any `qa-*.mjs` gate — both need a live dev server
-> and a browser. Include the applicable local run in your PR's validation
-> evidence.
+> The workflow includes setup, formatting, package boundaries, unit tests,
+> production builds and Windows onboarding. Its browser job also runs the
+> Street Level and portable-panel fixture gates. It does not run
+> `npm run test:track` or replace the other feature-specific browser checks.
+> Include the applicable local run in your PR's validation evidence.
 
 ## Share-link layer tokens
 

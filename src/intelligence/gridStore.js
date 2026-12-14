@@ -15,10 +15,12 @@ async function fetchJson(url, fetchImpl) {
 
 export async function loadAois(fetchImpl) {
   if (!aoisPromise) {
-    aoisPromise = fetchJson(`${DATA_ROOT}aois.json`, fetchImpl).catch((error) => {
-      aoisPromise = null;
-      throw error;
-    });
+    aoisPromise = fetchJson(`${DATA_ROOT}aois.json`, fetchImpl).catch(
+      (error) => {
+        aoisPromise = null;
+        throw error;
+      },
+    );
   }
   return aoisPromise;
 }
@@ -33,7 +35,8 @@ export async function loadGrid(aoi, fetchImpl) {
       })
       .then((grid) => {
         const opts = { pipeline: grid.pipeline };
-        for (const cell of grid.cells) cell.score = compositeScore(cell.m, opts);
+        for (const cell of grid.cells)
+          cell.score = compositeScore(cell.m, opts);
         return grid;
       })
       .catch((error) => {

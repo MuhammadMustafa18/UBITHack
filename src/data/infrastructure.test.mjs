@@ -66,6 +66,11 @@ test('infrastructure factory preserves identity and creates independent state wi
     [
       { id: 'local-datacenters', name: 'Datacenters', source: 'Local' },
       { id: 'local-dams', name: 'Dams', source: 'USACE' },
+      {
+        id: 'pakistan-flood-gauges',
+        name: 'Flood Gauges & Relief Bases',
+        source: 'Illustrative flood context',
+      },
     ],
   );
   first.forEach((layer, index) => {

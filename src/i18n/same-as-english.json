@@ -116,7 +116,18 @@
     "{value} KM/S",
     "ΔE",
     "ΔN",
-    "▲ {frp} MW"
+    "▲ {frp} MW",
+    "Nowshera",
+    "Sukkur",
+    "Taunsa",
+    "Tarbela",
+    "Charsadda",
+    "Rawalpindi",
+    "Peshawar",
+    "Guddu",
+    "Chashma",
+    "Hyderabad",
+    "Attock"
   ],
   "ru": [
     "AIS: --",

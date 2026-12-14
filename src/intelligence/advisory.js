@@ -1,13 +1,27 @@
 const HAZARD_KEYS = ['flood', 'heat', 'terrain', 'air', 'veg'];
 const BAND_ORDER = ['high', 'elevated', 'moderate', 'low'];
 
-export const URDU_REVIEW_NOTE = 'Urdu text needs native-speaker review before operational use.';
+export const URDU_REVIEW_NOTE =
+  'Urdu text needs native-speaker review before operational use.';
 
 const EN = {
   dir: 'ltr',
   noData: 'no data',
-  bands: { high: 'High', elevated: 'Elevated', moderate: 'Moderate', low: 'Low', insufficient_data: 'Insufficient data' },
-  hazards: { flood: 'flood', heat: 'heat', terrain: 'terrain', air: 'air quality', veg: 'vegetation' },
+  bands: {
+    high: 'High',
+    elevated: 'Elevated',
+    moderate: 'Moderate',
+    low: 'Low',
+    insufficient_data: 'Insufficient data',
+  },
+  hazards: {
+    flood: 'flood',
+    heat: 'heat',
+    terrain: 'terrain',
+    air: 'air quality',
+    veg: 'vegetation',
+  },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   title: {
     cell: 'Cell advisory · {id} · {bandName} risk',
     area: 'Area advisory · {aoiName} · {bandName} risk',
@@ -21,9 +35,11 @@ const EN = {
     pop: 'Population in this cell: {pop}.',
   },
   detail: {
-    flood: 'Satellite-detected flood extent covers {sarFloodPct}% of the cell, historical water occurrence is {jrcOccurrence}%, height above nearest drainage is {handM} m.',
+    flood:
+      'Satellite-detected flood extent covers {sarFloodPct}% of the cell, historical water occurrence is {jrcOccurrence}%, height above nearest drainage is {handM} m.',
     heat: 'Peak land-surface temperature is {lstDayC} °C; urban heat excess over non-built surroundings is {uhiC} °C.',
-    terrain: 'Slope is {slopeDeg}°, upstream flow accumulation (log10) is {flowAccLog10}, elevation is {elevM} m.',
+    terrain:
+      'Slope is {slopeDeg}°, upstream flow accumulation (log10) is {flowAccLog10}, elevation is {elevM} m.',
     air: 'Air-pollution indicator score is {hs_air}/100 (satellite-based relative indicator, not ground concentration).',
     veg: 'Vegetation index (NDVI) is {ndvi} with a change of {ndviTrend}.',
   },
@@ -38,7 +54,9 @@ const EN = {
         'Increase monitoring of river and drain levels and brief union council focal persons.',
         'Inspect and clear drainage and embankment weak points before the next heavy rain.',
       ],
-      moderate: ['Keep flood contingency plans current and watch rainfall forecasts.'],
+      moderate: [
+        'Keep flood contingency plans current and watch rainfall forecasts.',
+      ],
     },
     heat: {
       high: [
@@ -50,7 +68,9 @@ const EN = {
         'Provide drinking water and shaded rest areas at markets and transport hubs.',
         'Advise outdoor workers to avoid the afternoon peak.',
       ],
-      moderate: ['Share heat-safety messaging and keep drinking water available in public spaces.'],
+      moderate: [
+        'Share heat-safety messaging and keep drinking water available in public spaces.',
+      ],
     },
     terrain: {
       high: [
@@ -62,7 +82,9 @@ const EN = {
         'Inspect slopes and drainage channels and clear blockages that concentrate runoff.',
         'Avoid siting shelters and relief camps on steep or channelled ground.',
       ],
-      moderate: ['Include slope and runoff hotspots in routine site inspections.'],
+      moderate: [
+        'Include slope and runoff hotspots in routine site inspections.',
+      ],
     },
     air: {
       high: [
@@ -74,7 +96,9 @@ const EN = {
         'Issue health advice to sensitive groups and limit strenuous outdoor activity.',
         'Increase checks on open burning and high-emission sources.',
       ],
-      moderate: ['Continue routine air-quality monitoring and confirm with ground stations where available.'],
+      moderate: [
+        'Continue routine air-quality monitoring and confirm with ground stations where available.',
+      ],
     },
     veg: {
       high: [
@@ -90,7 +114,8 @@ const EN = {
     },
   },
   low: 'No immediate action indicated; continue routine monitoring and re-check after the next data update.',
-  footer: 'Based on satellite- and model-derived indicators; verify locally before operational decisions.',
+  footer:
+    'Based on satellite- and model-derived indicators; verify locally before operational decisions.',
   insufficient: [
     'Too little data to score this {unit}: coverage is {coveragePct}%, below the 50% needed for a risk score.',
     'Do not treat this as low risk. Gather local observations or wait for the next data update.',
@@ -101,8 +126,21 @@ const EN = {
 const UR = {
   dir: 'rtl',
   noData: 'ڈیٹا دستیاب نہیں',
-  bands: { high: 'شدید', elevated: 'بلند', moderate: 'درمیانہ', low: 'کم', insufficient_data: 'ڈیٹا ناکافی' },
-  hazards: { flood: 'سیلاب', heat: 'گرمی', terrain: 'زمینی ساخت', air: 'فضائی آلودگی', veg: 'سبزے کی صورتحال' },
+  bands: {
+    high: 'شدید',
+    elevated: 'بلند',
+    moderate: 'درمیانہ',
+    low: 'کم',
+    insufficient_data: 'ڈیٹا ناکافی',
+  },
+  hazards: {
+    flood: 'سیلاب',
+    heat: 'گرمی',
+    terrain: 'زمینی ساخت',
+    air: 'فضائی آلودگی',
+    veg: 'سبزے کی صورتحال',
+  },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   title: {
     cell: 'خانے کی ایڈوائزری · {id} · {bandName} خطرہ',
     area: 'علاقائی ایڈوائزری · {aoiName} · {bandName} خطرہ',
@@ -116,9 +154,11 @@ const UR = {
     pop: 'اس خانے کی آبادی: {pop}۔',
   },
   detail: {
-    flood: 'سیٹلائٹ سے معلوم سیلابی رقبہ خانے کا {sarFloodPct}% ہے، تاریخی طور پر پانی کی موجودگی {jrcOccurrence}% ہے اور قریب ترین نکاسی سے بلندی {handM} میٹر ہے۔',
+    flood:
+      'سیٹلائٹ سے معلوم سیلابی رقبہ خانے کا {sarFloodPct}% ہے، تاریخی طور پر پانی کی موجودگی {jrcOccurrence}% ہے اور قریب ترین نکاسی سے بلندی {handM} میٹر ہے۔',
     heat: 'زمینی سطح کا زیادہ سے زیادہ درجۂ حرارت {lstDayC} °C ہے؛ غیر تعمیر شدہ اطراف کے مقابلے میں شہری گرمی کا اضافہ {uhiC} °C ہے۔',
-    terrain: 'ڈھلان {slopeDeg}° ہے، بالائی بہاؤ کا اشاریہ (log10) {flowAccLog10} ہے اور بلندی {elevM} میٹر ہے۔',
+    terrain:
+      'ڈھلان {slopeDeg}° ہے، بالائی بہاؤ کا اشاریہ (log10) {flowAccLog10} ہے اور بلندی {elevM} میٹر ہے۔',
     air: 'فضائی آلودگی کا اشاریہ {hs_air}/100 ہے (سیٹلائٹ پر مبنی نسبتی اشارہ، زمینی ارتکاز نہیں)۔',
     veg: 'سبزے کا اشاریہ (NDVI) {ndvi} ہے اور اس میں تبدیلی {ndviTrend} ہے۔',
   },
@@ -133,7 +173,9 @@ const UR = {
         'دریا اور نالوں کی سطح کی نگرانی بڑھائیں اور یونین کونسل کے رابطہ افسران کو آگاہ کریں۔',
         'اگلی تیز بارش سے پہلے نکاسیِ آب اور پشتوں کے کمزور مقامات کا معائنہ کریں اور رکاوٹیں ہٹائیں۔',
       ],
-      moderate: ['سیلاب کے ہنگامی منصوبے تازہ رکھیں اور بارش کی پیش گوئی پر نظر رکھیں۔'],
+      moderate: [
+        'سیلاب کے ہنگامی منصوبے تازہ رکھیں اور بارش کی پیش گوئی پر نظر رکھیں۔',
+      ],
     },
     heat: {
       high: [
@@ -145,7 +187,9 @@ const UR = {
         'بازاروں اور ٹرانسپورٹ اڈوں پر پینے کے پانی اور سایہ دار آرام گاہوں کا انتظام کریں۔',
         'باہر کام کرنے والوں کو سہ پہر کی شدید گرمی سے بچنے کا مشورہ دیں۔',
       ],
-      moderate: ['گرمی سے بچاؤ کا پیغام عام کریں اور عوامی مقامات پر پینے کا پانی دستیاب رکھیں۔'],
+      moderate: [
+        'گرمی سے بچاؤ کا پیغام عام کریں اور عوامی مقامات پر پینے کا پانی دستیاب رکھیں۔',
+      ],
     },
     terrain: {
       high: [
@@ -157,7 +201,9 @@ const UR = {
         'ڈھلانوں اور نکاسی کے راستوں کا معائنہ کریں اور پانی کا بہاؤ روکنے والی رکاوٹیں ہٹائیں۔',
         'پناہ گاہیں اور امدادی کیمپ ڈھلوانی یا پانی کے راستے والی زمین پر قائم نہ کریں۔',
       ],
-      moderate: ['ڈھلان اور پانی کے بہاؤ کے حساس مقامات کو معمول کے معائنوں میں شامل رکھیں۔'],
+      moderate: [
+        'ڈھلان اور پانی کے بہاؤ کے حساس مقامات کو معمول کے معائنوں میں شامل رکھیں۔',
+      ],
     },
     air: {
       high: [
@@ -169,7 +215,9 @@ const UR = {
         'حساس افراد کو صحت کے مشورے جاری کریں اور سخت بیرونی سرگرمیاں محدود کرنے کا کہیں۔',
         'کھلے میں کوڑا جلانے اور زیادہ دھواں دینے والے ذرائع کی نگرانی بڑھائیں۔',
       ],
-      moderate: ['فضائی معیار کی معمول کی نگرانی جاری رکھیں اور جہاں ممکن ہو زمینی اسٹیشنوں سے تصدیق کریں۔'],
+      moderate: [
+        'فضائی معیار کی معمول کی نگرانی جاری رکھیں اور جہاں ممکن ہو زمینی اسٹیشنوں سے تصدیق کریں۔',
+      ],
     },
     veg: {
       high: [
@@ -185,7 +233,8 @@ const UR = {
     },
   },
   low: 'فوری اقدام کی ضرورت نہیں؛ معمول کی نگرانی جاری رکھیں اور اگلی ڈیٹا اپ ڈیٹ کے بعد دوبارہ جائزہ لیں۔',
-  footer: 'یہ سیٹلائٹ اور ماڈل سے حاصل شدہ اشاریوں پر مبنی ہے؛ عملی فیصلوں سے پہلے مقامی سطح پر تصدیق کریں۔',
+  footer:
+    'یہ سیٹلائٹ اور ماڈل سے حاصل شدہ اشاریوں پر مبنی ہے؛ عملی فیصلوں سے پہلے مقامی سطح پر تصدیق کریں۔',
   insufficient: [
     'اس {unit} کے لیے ڈیٹا ناکافی ہے: کوریج {coveragePct}% ہے جبکہ خطرے کے اسکور کے لیے کم از کم 50% درکار ہے۔',
     'اسے کم خطرہ نہ سمجھیں؛ مقامی مشاہدات جمع کریں یا اگلی ڈیٹا اپ ڈیٹ کا انتظار کریں۔',
@@ -201,18 +250,25 @@ const hazardKey = (d) => {
   return HAZARD_KEYS.includes(key) ? key : null;
 };
 
-const meanOf = (v) => (v && typeof v === 'object' ? v.mean ?? v.score ?? null : v ?? null);
+const meanOf = (v) =>
+  v && typeof v === 'object' ? (v.mean ?? v.score ?? null) : (v ?? null);
 
-const pct = (x) => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 100) : null);
+const pct = (x) =>
+  typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 100) : null;
 
 const fmt = (x, T) => {
-  if (x == null || (typeof x === 'number' && !Number.isFinite(x))) return T.noData;
-  return typeof x === 'number' ? x.toLocaleString('en-US', { maximumFractionDigits: 6 }) : String(x);
+  if (x == null || (typeof x === 'number' && !Number.isFinite(x)))
+    return T.noData;
+  return typeof x === 'number'
+    ? x.toLocaleString('en-US', { maximumFractionDigits: 6 })
+    : String(x);
 };
 
-const fill = (tpl, vals, T) => tpl.replace(/\{(\w+)\}/g, (_, k) => fmt(vals[k], T));
+const fill = (tpl, vals, T) =>
+  tpl.replace(/\{(\w+)\}/g, (_, k) => fmt(vals[k], T));
 
-const isCell = (input) => input && (input.metrics !== undefined || input.composite !== undefined);
+const isCell = (input) =>
+  input && (input.metrics !== undefined || input.composite !== undefined);
 
 function topHazard(scores) {
   let best = null;
@@ -226,7 +282,8 @@ function topHazard(scores) {
 function cellContext(input) {
   const comp = input.composite || {};
   const hazards = input.hazards || comp.hazards || {};
-  const scored = comp.score != null && comp.band && comp.band !== 'insufficient_data';
+  const scored =
+    comp.score != null && comp.band && comp.band !== 'insufficient_data';
   const driver = hazardKey(comp.drivers?.[0]) || topHazard(hazards);
   const vals = {
     ...(input.metrics || {}),
@@ -236,17 +293,23 @@ function cellContext(input) {
     coveragePct: pct(comp.coverage),
   };
   for (const k of HAZARD_KEYS) vals[`hs_${k}`] = meanOf(hazards[k]);
-  return { kind: 'cell', band: scored ? comp.band : 'insufficient_data', driver, vals };
+  return {
+    kind: 'cell',
+    band: scored ? comp.band : 'insufficient_data',
+    driver,
+    vals,
+  };
 }
 
 function areaContext(input) {
   const counts = input.bandCounts || {};
   const scoredTotal = BAND_ORDER.reduce((s, b) => s + (counts[b] || 0), 0);
-  const cellsN = typeof input.cells === 'number'
-    ? input.cells
-    : Array.isArray(input.cells)
-      ? input.cells.length
-      : scoredTotal + (counts.insufficient_data || 0);
+  const cellsN =
+    typeof input.cells === 'number'
+      ? input.cells
+      : Array.isArray(input.cells)
+        ? input.cells.length
+        : scoredTotal + (counts.insufficient_data || 0);
   let band = 'insufficient_data';
   if (scoredTotal > 0) {
     let cum = 0;
@@ -259,11 +322,16 @@ function areaContext(input) {
       }
     }
   }
-  const driver = hazardKey(input.topDrivers?.[0]) || topHazard(input.hazardMeans);
+  const driver =
+    hazardKey(input.topDrivers?.[0]) || topHazard(input.hazardMeans);
   const vals = {
     aoi: input.aoi,
     cells: cellsN,
-    highElevPct: cellsN ? Math.round((((counts.high || 0) + (counts.elevated || 0)) / cellsN) * 100) : null,
+    highElevPct: cellsN
+      ? Math.round(
+          (((counts.high || 0) + (counts.elevated || 0)) / cellsN) * 100,
+        )
+      : null,
     popHigh: input.popByBand?.high,
     coveragePct: pct(input.coverageMean),
     driverScore: driver ? meanOf(input.hazardMeans?.[driver]) : null,
@@ -273,9 +341,14 @@ function areaContext(input) {
 
 export function advisory(input, lang = 'en') {
   const T = LANGS[lang] || EN;
-  const ctx = isCell(input) ? cellContext(input || {}) : areaContext(input || {});
+  const ctx = isCell(input)
+    ? cellContext(input || {})
+    : areaContext(input || {});
   const { kind, band, driver, vals } = ctx;
-  const aoiName = lang === 'ur' ? input?.nameUr || input?.name || input?.aoi : input?.name || input?.aoi;
+  const aoiName =
+    lang === 'ur'
+      ? input?.nameUr || input?.name || input?.aoi
+      : input?.name || input?.aoi;
   vals.aoiName = aoiName;
   vals.bandName = T.bands[band];
   vals.driverName = driver ? T.hazards[driver] : null;

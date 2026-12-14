@@ -38,12 +38,15 @@ for (const locale of ['es', 'ru']) {
     for (const message of [
       'GNSS feed unavailable (HTTP 503)',
       'GNSS feed rate limited (HTTP 429)',
+      'GNSS integrity feed unavailable (HTTP 503)',
+      'GNSS integrity rate limited',
     ]) {
       const layer = await failedLayer(message);
       setLocale(locale);
       try {
         const { info } = layer.getRowControls();
-        assert.ok(info.includes('HTTP'), info);
+        if (message.includes('HTTP')) assert.ok(info.includes('HTTP'), info);
+        assert.ok(!info.includes(message), `untranslated source error: ${info}`);
         assert.doesNotMatch(info, /feed (unavailable|rate limited)/, info);
       } finally {
         setLocale('en');

@@ -19,6 +19,7 @@ const STATUS_SEPARATOR = ' · ';
 // number in them; the row shows them in the UI language. Keep these in step
 // with the producers. Anything else shows its catalog entry, or as it came.
 const FEED_ERRORS = new Set([
+  msg('GNSS feed rate limited (HTTP 429)'),
   msg('OpenSky OAuth client missing/invalid'),
   msg('OpenSky OAuth rejected credentials'),
   msg('OpenSky username/password rejected'),
@@ -60,7 +61,7 @@ const FEED_ERROR_PATTERNS = [
   // (gnss/source.js), CelesTrak groups (satellites/ingestion.js) and transit
   // feeds (transit/ingestion.js).
   [
-    /^GNSS feed unavailable \(HTTP (\d{3})\)$/,
+    /^GNSS (?:integrity )?feed unavailable \(HTTP (\d{3})\)$/,
     ([, status]) => t('GNSS feed unavailable (HTTP {status})', { status }),
   ],
   [

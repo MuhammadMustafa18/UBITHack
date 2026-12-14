@@ -5,6 +5,19 @@ import { createLocalMcpServer } from '../../server/mcp/server.js';
 import { createApiFetch } from '../../server/mcp/services.js';
 import { parseArgs, serveStdio } from '../../server/mcp/stdio.js';
 import { coreTools, toolsForSurface } from './index.js';
+import { composeCatalog } from './catalog.js';
+import { createLocalToolServices } from '../../server/mcp/services.js';
+
+test('local climate queries read bundled grids without a running app server', async () => {
+  const services = createLocalToolServices({
+    fetchImpl: () =>
+      assert.fail('bundled climate data must not use the network'),
+  });
+  const catalog = composeCatalog({ tools: coreTools, services });
+  const result = await catalog.call('get_aoi_risk_summary', { aoi: 'fixture' });
+  assert.equal(result.data.aoi, 'fixture');
+  assert.ok(result.data.cells > 0);
+});
 
 const usgs = {
   type: 'FeatureCollection',

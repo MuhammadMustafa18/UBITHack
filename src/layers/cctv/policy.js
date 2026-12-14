@@ -179,6 +179,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-tarbela-01',
     cityId: 'tarbela',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Tarbela Dam - Spillway Discharge Gates',
     offsetNorthM: 10,
     offsetEastM: 15,
@@ -191,6 +192,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-tarbela-02',
     cityId: 'tarbela',
     poiIndex: 1,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Tarbela Reservoir - Embankment',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -203,6 +205,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-warsak-01',
     cityId: 'peshawar',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Warsak Dam - Powerhouse Spillway',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -215,6 +218,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-nowshera-01',
     cityId: 'nowshera',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Nowshera GT Road Bridge - Kabul River High Water',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -227,6 +231,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-nowshera-02',
     cityId: 'nowshera',
     poiIndex: 2,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Nowshera Cantt - Flood Embankment Bund',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -239,6 +244,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-charsadda-01',
     cityId: 'charsadda',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Charsadda - River Swat Confluence',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -251,6 +257,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-attock-01',
     cityId: 'attock',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Attock Gorge Bridge - Indus Confluence',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -263,6 +270,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-chashma-01',
     cityId: 'chashma',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Chashma Barrage - Left Marginal Bund',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -275,6 +283,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-taunsa-01',
     cityId: 'taunsa',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Taunsa Barrage - Sluice Gates & Spillway',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -287,6 +296,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-guddu-01',
     cityId: 'guddu',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Guddu Barrage - Upper Sindh Intake',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -299,6 +309,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-sukkur-01',
     cityId: 'sukkur',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Sukkur Barrage - 66 Sluice Gates Spillage',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -311,6 +322,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-sukkur-02',
     cityId: 'sukkur',
     poiIndex: 1,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Sukkur Lansdowne Bridge - Indus Water Clearance',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -323,6 +335,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-kotri-01',
     cityId: 'hyderabad',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Kotri Barrage - Lower Indus Delta Spillway',
     offsetNorthM: 0,
     offsetEastM: 0,
@@ -335,6 +348,7 @@ export const CAMERA_SEEDS = [
     id: 'pk-cam-lai-01',
     cityId: 'rawalpindi',
     poiIndex: 0,
+    // i18n-ignore: authored place names for illustrative camera locations.
     label: 'Nullah Lai - Gawalmandi Bridge Flash Flood Cam',
     offsetNorthM: 0,
     offsetEastM: 0,

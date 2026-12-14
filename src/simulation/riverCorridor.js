@@ -160,7 +160,11 @@ function buildCorridor(reaches, communities, scenario) {
     (reachId) => windows.get(reachId) || null,
   );
   const path = buildPath(chain);
-  const lastPathPoint = path[path.length - 1] || { lat: 33.5, lon: 71.95, timeHours: 40 };
+  const lastPathPoint = path[path.length - 1] || {
+    lat: 33.5,
+    lon: 71.95,
+    timeHours: 40,
+  };
 
   // Indus River Mainstem downstream continuation across the 168h (7-day) timeline
   const indusMainstemWaypoints = [
@@ -175,6 +179,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 450,
       floodWidthM: 4800,
       radialSpillRadiusM: 16000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'PLAINS ENTRY SURGE',
     },
     {
@@ -188,6 +193,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 850,
       floodWidthM: 7500,
       radialSpillRadiusM: 26000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'HIGH FLOOD PULL',
     },
     {
@@ -201,6 +207,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 900,
       floodWidthM: 9200,
       radialSpillRadiusM: 36000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'VERY HIGH FLOOD CREST',
     },
     {
@@ -214,6 +221,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 1100,
       floodWidthM: 12500,
       radialSpillRadiusM: 52000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'SUPER FLOOD ALERT',
     },
     {
@@ -227,6 +235,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 1200,
       floodWidthM: 18000,
       radialSpillRadiusM: 72000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'CATASTROPHIC POOLING',
     },
     {
@@ -240,6 +249,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 950,
       floodWidthM: 12000,
       radialSpillRadiusM: 45000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'DELTA SURGE DISCHARGE',
     },
     {
@@ -253,6 +263,7 @@ function buildCorridor(reaches, communities, scenario) {
       normalWidthM: 1800,
       floodWidthM: 22000,
       radialSpillRadiusM: 60000,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'OCEANIC DISCHARGE',
     },
   ];
@@ -288,6 +299,7 @@ function buildCorridor(reaches, communities, scenario) {
       dischargeCusecs: 450000,
       stageRiseM: 4.5,
       status:
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         c.status === 'observed_exceed'
           ? 'EXERCISE TRIGGER REACH'
           : 'PROPAGATED WATCH',
@@ -312,6 +324,7 @@ function buildCorridor(reaches, communities, scenario) {
         timeHours: 0,
         dischargeCusecs: 380000,
         stageRiseM: 5.2,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         status: 'EXERCISE TRIGGER',
       },
       ...stops,

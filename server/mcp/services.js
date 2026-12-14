@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createToolServices } from '../../src/tools/services.js';
+import { readAgahiData } from '../providers/agahiGrid.js';
 
 // Bundled data some sources read by module-relative URL.
 const BUNDLED_DATA = new URL('../../src/data/local_data/', import.meta.url);
@@ -26,6 +27,7 @@ export function createApiFetch({
     throw new TypeError(`apiBase must be an http(s) URL: ${apiBase}`);
   return (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
+    if (url.startsWith('/data/agahi/')) return readAgahiData(url, init);
     if (url.startsWith('file:')) return readBundled(url);
     return fetchImpl(
       typeof input === 'string' && input.startsWith('/')

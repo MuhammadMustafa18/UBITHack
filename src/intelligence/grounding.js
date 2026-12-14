@@ -1,4 +1,5 @@
-const NUMBER_RE = /(?<![\w.])-?\d+(?:\.\d+)?[eE][-+]?\d+|(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])-?\d+(?:\.\d+)?/g;
+const NUMBER_RE =
+  /(?<![\w.])-?\d+(?:\.\d+)?[eE][-+]?\d+|(?<![\w.])-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])-?\d+(?:\.\d+)?/g;
 
 function normalizeDigits(text) {
   return String(text)
@@ -55,7 +56,8 @@ function roundTo(x, decimals) {
 function matches(answer, known) {
   for (const r of known) {
     if (roundTo(r, answer.decimals) === answer.value) return true;
-    if (r <= 1 && roundTo(r * 100, answer.decimals) === answer.value) return true;
+    if (r <= 1 && roundTo(r * 100, answer.decimals) === answer.value)
+      return true;
   }
   return false;
 }

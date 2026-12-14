@@ -12,6 +12,7 @@ const URDU = /[؀-ۿ]/;
 
 const CHIPS = [
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Riskiest 5 cells',
     entryId: () => 'riskiest_cells',
     calls: ({ aoi }) => [
@@ -19,6 +20,7 @@ const CHIPS = [
     ],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Heat summary',
     entryId: () => 'hazard_heat',
     calls: ({ aoi }) => [
@@ -27,12 +29,14 @@ const CHIPS = [
     ],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Explain selected cell',
     needsCell: true,
     entryId: ({ cellId }) => cellEntryId(cellId),
     calls: ({ cellId }) => [['get_climate_risk', { cell_id: cellId }]],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Urdu advisory',
     calls: ({ aoi, cellId }) => [
       [
@@ -43,12 +47,18 @@ const CHIPS = [
   },
 ];
 
-const ICON_COPILOT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>';
-const ICON_SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
-const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+const ICON_COPILOT =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>';
+const ICON_SEND =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+const ICON_CHECK =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 const ROLE_NAMES = { user: 'You', assistant: 'Agaahi Copilot' };
 const clockTime = () =>
-  new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  new Date().toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
 const typingDelay = () =>
   new Promise((resolve) => setTimeout(resolve, 400 + Math.random() * 300));
@@ -65,6 +75,7 @@ export class CopilotPanel {
     this.container = document.createElement('div');
     this.container.id = 'agahi-copilot-panel';
     this.container.className = 'agahi-copilot hidden';
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     this.container.innerHTML = `
       <div class="agahi-copilot-header">
         <span class="agahi-copilot-icon">${ICON_COPILOT}</span>
@@ -167,6 +178,7 @@ export class CopilotPanel {
     if (footer) {
       const grounded = document.createElement('span');
       grounded.className = 'agahi-copilot-grounded';
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       grounded.innerHTML = `${ICON_CHECK}<span>Grounded in tool output</span>`;
       meta.appendChild(grounded);
     }
@@ -192,6 +204,7 @@ export class CopilotPanel {
     if (footer) {
       const foot = document.createElement('div');
       foot.className = 'agahi-copilot-computed';
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       foot.textContent = `Computed by: ${footer}`;
       node.appendChild(foot);
     }

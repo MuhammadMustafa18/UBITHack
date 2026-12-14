@@ -1,6 +1,17 @@
 export const HAZARDS = ['flood', 'heat', 'terrain', 'air', 'veg'];
-export const WEIGHTS = { flood: 0.30, heat: 0.25, terrain: 0.15, air: 0.15, veg: 0.15 };
-export const BANDS = [[70, 'high'], [45, 'elevated'], [25, 'moderate'], [0, 'low']];
+export const WEIGHTS = {
+  flood: 0.3,
+  heat: 0.25,
+  terrain: 0.15,
+  air: 0.15,
+  veg: 0.15,
+};
+export const BANDS = [
+  [70, 'high'],
+  [45, 'elevated'],
+  [25, 'moderate'],
+  [0, 'low'],
+];
 
 const c = (x) => Math.min(1, Math.max(0, x));
 const has = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -84,7 +95,13 @@ export function compositeScore(m, opts) {
     .slice(0, 2)
     .map(([h]) => h);
   if (coverage < 0.5) {
-    return { score: null, band: 'insufficient_data', coverage, drivers, hazards };
+    return {
+      score: null,
+      band: 'insufficient_data',
+      coverage,
+      drivers,
+      hazards,
+    };
   }
   const score = sum / coverage;
   return { score, band: bandOf(score), coverage, drivers, hazards };

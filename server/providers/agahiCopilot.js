@@ -6,6 +6,7 @@ import {
   runClimateTool,
 } from '../../src/tools/queries/climate.js';
 import { check } from '../../src/intelligence/grounding.js';
+import { readAgahiData } from './agahiGrid.js';
 
 const MODEL_DEFAULT = 'gpt-5-mini';
 const MAX_TOOL_ROUNDS = 4;
@@ -115,7 +116,9 @@ async function runCall(item) {
     };
   }
   try {
-    const result = await runClimateTool(item.name, args);
+    const result = await runClimateTool(item.name, args, {
+      services: { app: { fetch: readAgahiData } },
+    });
     const data = { ...result.data };
     delete data.view;
     return { ok: true, tool: item.name, summary: result.summary, data, args };
@@ -124,8 +127,7 @@ async function runCall(item) {
       ok: false,
       tool: item.name,
       args,
-      error:
-        error?.name === 'ToolError' ? error.message : 'The tool failed',
+      error: error?.name === 'ToolError' ? error.message : 'The tool failed',
     };
   }
 }

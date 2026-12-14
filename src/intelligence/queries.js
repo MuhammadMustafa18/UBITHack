@@ -36,7 +36,8 @@ function roundMetric(key, x) {
 
 function roundMetrics(m) {
   const out = {};
-  for (const [key, value] of Object.entries(m || {})) out[key] = roundMetric(key, value);
+  for (const [key, value] of Object.entries(m || {}))
+    out[key] = roundMetric(key, value);
   return out;
 }
 
@@ -78,7 +79,10 @@ export function cellAt(grid, lat, lon) {
 export function rankCells(grid, { hazard = 'composite', limit = 10 } = {}) {
   const rows = [];
   for (const cell of grid.cells) {
-    const raw = hazard === 'composite' ? cell.score?.score : cell.score?.hazards?.[hazard];
+    const raw =
+      hazard === 'composite'
+        ? cell.score?.score
+        : cell.score?.hazards?.[hazard];
     if (!isNum(raw)) continue;
     rows.push({
       id: cell.id,
@@ -90,7 +94,10 @@ export function rankCells(grid, { hazard = 'composite', limit = 10 } = {}) {
       raw,
     });
   }
-  rows.sort((a, b) => b.raw - a.raw || (b.pop ?? 0) - (a.pop ?? 0) || (a.id < b.id ? -1 : 1));
+  rows.sort(
+    (a, b) =>
+      b.raw - a.raw || (b.pop ?? 0) - (a.pop ?? 0) || (a.id < b.id ? -1 : 1),
+  );
   return rows.slice(0, Math.max(0, limit)).map(({ raw, ...row }) => row);
 }
 
@@ -129,7 +136,9 @@ export function aoiSummary(grid) {
     hazardMeans,
     popByBand,
     topDrivers,
-    coverageMean: grid.cells.length ? roundDp(coverageSum / grid.cells.length, 2) : null,
+    coverageMean: grid.cells.length
+      ? roundDp(coverageSum / grid.cells.length, 2)
+      : null,
     pipeline: grid.pipeline,
   };
 }

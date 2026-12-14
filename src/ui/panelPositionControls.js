@@ -30,7 +30,7 @@ const VIEWPORT_MARGIN_PX = 6;
  * Fixed chrome that paints over the rail's stacking context; a floating
  * window keeps its header clear of it so it can always be grabbed again.
  */
-const PANEL_OBSTACLE_IDS = ['command-dock', 'gev-voice-control'];
+const PANEL_OBSTACLE_IDS = ['command-dock', 'gev-voice-control', 'cd-header'];
 const PANEL_FLOAT_HINT_STORAGE_KEY = `godsEyeView.${PANEL_POSITION_STORAGE_VERSION}.panelFloatHintShown`;
 const PANEL_FLOAT_HINT = msg('Double-click the header to snap the panel back');
 /** Header children whose own interaction wins over a drag or a snap-back. */

@@ -239,8 +239,8 @@ export const CITY_POIS = {
     name: 'Charsadda',
     groundElevation: 298,
     viewBounds: {
-      southwest: { lat: 34.1, lng: 71.7 },
-      northeast: { lat: 34.2, lng: 71.8 },
+      southwest: { lat: 34.1, lng: 71.54 },
+      northeast: { lat: 34.23, lng: 71.8 },
     },
     pois: [
       {
@@ -294,8 +294,8 @@ export const CITY_POIS = {
     name: 'Rawalpindi',
     groundElevation: 505,
     viewBounds: {
-      southwest: { lat: 33.55, lng: 73.0 },
-      northeast: { lat: 33.65, lng: 73.12 },
+      southwest: { lat: 33.52, lng: 73.0 },
+      northeast: { lat: 33.72, lng: 73.14 },
     },
     pois: [
       {
@@ -349,8 +349,8 @@ export const CITY_POIS = {
     name: 'Peshawar',
     groundElevation: 420,
     viewBounds: {
-      southwest: { lat: 34.1, lng: 71.35 },
-      northeast: { lat: 34.2, lng: 71.45 },
+      southwest: { lat: 34.01, lng: 71.35 },
+      northeast: { lat: 34.2, lng: 71.58 },
     },
     pois: [
       {
@@ -514,7 +514,7 @@ export const CITY_POIS = {
     name: 'Hyderabad',
     groundElevation: 21,
     viewBounds: {
-      southwest: { lat: 25.4, lng: 68.28 },
+      southwest: { lat: 25.38, lng: 68.28 },
       northeast: { lat: 25.48, lng: 68.35 },
     },
     pois: [

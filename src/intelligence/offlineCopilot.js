@@ -3,9 +3,37 @@ const THRESHOLD = 0.3;
 const SUGGESTIONS = 3;
 const ARABIC_SCRIPT = /[؀-ۿ]/;
 const STOPWORDS = new Set([
-  'the', 'is', 'are', 'in', 'a', 'an', 'of', 'what', 'to', 'and', 'for', 'me',
-  'this', 'which', 'how', 'do', 'does', 'it', 'on', 'at', 'there', 'کیا', 'ہے',
-  'ہیں', 'میں', 'کی', 'کا', 'کے', 'اور', 'کو', 'سے',
+  'the',
+  'is',
+  'are',
+  'in',
+  'a',
+  'an',
+  'of',
+  'what',
+  'to',
+  'and',
+  'for',
+  'me',
+  'this',
+  'which',
+  'how',
+  'do',
+  'does',
+  'it',
+  'on',
+  'at',
+  'there',
+  'کیا',
+  'ہے',
+  'ہیں',
+  'میں',
+  'کی',
+  'کا',
+  'کے',
+  'اور',
+  'کو',
+  'سے',
 ]);
 const TRY_PREFIX = { en: 'Try asking:', ur: 'یہ پوچھ کر دیکھیں:' };
 const NO_HELP = {
@@ -14,20 +42,69 @@ const NO_HELP = {
 };
 
 const KEYWORDS = [
-  { ids: ['hazard_heat'], boost: 0.6, re: /\b(heat|hot|hotter|temperature|temperatures|lst|warm|uhi)\b|گرمی|گرم|حرارت|تپش/ },
-  { ids: ['hazard_flood'], boost: 0.6, re: /\b(flood|floods|flooding|water|inundation|inundated)\b|سیلاب|پانی/ },
-  { ids: ['hazard_air'], boost: 0.6, re: /\b(air|pollution|polluted|no2|smog|aerosol)\b|ہوا|آلودگی|فضائی/ },
-  { ids: ['hazard_terrain'], boost: 0.6, re: /\b(terrain|slope|slopes|elevation|steep)\b|ڈھلوان|زمین|ارتفاع/ },
-  { ids: ['hazard_veg'], boost: 0.6, re: /\b(vegetation|ndvi|green|greenery|trees|crops?)\b|سبزہ|نباتات|پودے|ہریالی/ },
-  { ids: ['population_exposure'], boost: 0.6, re: /\b(population|people|exposure|exposed|residents)\b|آبادی|لوگ|افراد/ },
-  { ids: ['priorities'], boost: 0.6, re: /\b(priority|priorities|prioriti[sz]e|actions?|should we|what to do|recommend\w*)\b|ترجیح|اقدام|کیا کریں/ },
-  { ids: ['riskiest_cells'], boost: 0.5, re: /\b(riskiest|highest|top|worst|dangerous|hotspots?)\b|سب سے زیادہ|خطرناک/ },
-  { ids: ['overview'], boost: 0.5, re: /\b(overview|summary|summari[sz]e|situation|overall)\b|خلاصہ|جائزہ/ },
-  { ids: ['data_quality'], boost: 0.5, re: /\b(data quality|coverage|missing|reliable|reliability|accurate|accuracy|sources?|confidence|no data)\b|معیار|ذرائع/ },
-  { ids: ['forecast_refusal'], boost: 1, re: /\b(forecast|predict|prediction|future|tomorrow|next (year|month|week|decade)|will be)\b|پیش گوئی|پیشگوئی|آئندہ|اگلے سال|مستقبل/ },
-  { ids: ['help'], boost: 0.6, re: /\b(help|who are you|what can you do|how do you work|capabilities)\b|مدد|آپ کیا/ },
+  {
+    ids: ['hazard_heat'],
+    boost: 0.6,
+    re: /\b(heat|hot|hotter|temperature|temperatures|lst|warm|uhi)\b|گرمی|گرم|حرارت|تپش/,
+  },
+  {
+    ids: ['hazard_flood'],
+    boost: 0.6,
+    re: /\b(flood|floods|flooding|water|inundation|inundated)\b|سیلاب|پانی/,
+  },
+  {
+    ids: ['hazard_air'],
+    boost: 0.6,
+    re: /\b(air|pollution|polluted|no2|smog|aerosol)\b|ہوا|آلودگی|فضائی/,
+  },
+  {
+    ids: ['hazard_terrain'],
+    boost: 0.6,
+    re: /\b(terrain|slope|slopes|elevation|steep)\b|ڈھلوان|زمین|ارتفاع/,
+  },
+  {
+    ids: ['hazard_veg'],
+    boost: 0.6,
+    re: /\b(vegetation|ndvi|green|greenery|trees|crops?)\b|سبزہ|نباتات|پودے|ہریالی/,
+  },
+  {
+    ids: ['population_exposure'],
+    boost: 0.6,
+    re: /\b(population|people|exposure|exposed|residents)\b|آبادی|لوگ|افراد/,
+  },
+  {
+    ids: ['priorities'],
+    boost: 0.6,
+    re: /\b(priority|priorities|prioriti[sz]e|actions?|should we|what to do|recommend\w*)\b|ترجیح|اقدام|کیا کریں/,
+  },
+  {
+    ids: ['riskiest_cells'],
+    boost: 0.5,
+    re: /\b(riskiest|highest|top|worst|dangerous|hotspots?)\b|سب سے زیادہ|خطرناک/,
+  },
+  {
+    ids: ['overview'],
+    boost: 0.5,
+    re: /\b(overview|summary|summari[sz]e|situation|overall)\b|خلاصہ|جائزہ/,
+  },
+  {
+    ids: ['data_quality'],
+    boost: 0.5,
+    re: /\b(data quality|coverage|missing|reliable|reliability|accurate|accuracy|sources?|confidence|no data)\b|معیار|ذرائع/,
+  },
+  {
+    ids: ['forecast_refusal'],
+    boost: 1,
+    re: /\b(forecast|predict|prediction|future|tomorrow|next (year|month|week|decade)|will be)\b|پیش گوئی|پیشگوئی|آئندہ|اگلے سال|مستقبل/,
+  },
+  {
+    ids: ['help'],
+    boost: 0.6,
+    re: /\b(help|who are you|what can you do|how do you work|capabilities)\b|مدد|آپ کیا/,
+  },
 ];
-const THIS_CELL = /\b(this cell|selected|explain|why|here)\b|اس خانے|منتخب|وضاحت|کیوں/;
+const THIS_CELL =
+  /\b(this cell|selected|explain|why|here)\b|اس خانے|منتخب|وضاحت|کیوں/;
 const CELL_MENTION = /([a-z0-9_]+)[:_](\d+)[:_](\d+)/;
 
 const cache = new Map();
@@ -38,9 +115,11 @@ export const cellEntryId = (cellId) => `cell_${cellId.replace(/:/g, '_')}`;
 
 const tokenize = (text) =>
   new Set(
-    (String(text).toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter(
-      (token) => !STOPWORDS.has(token),
-    ),
+    (
+      String(text)
+        .toLowerCase()
+        .match(/[\p{L}\p{N}]+/gu) || []
+    ).filter((token) => !STOPWORDS.has(token)),
   );
 
 function jaccard(a, b) {
@@ -100,7 +179,10 @@ function scoreEntries(entries, question, cellId) {
   if (mention) boosts.set(`cell_${mention[1]}_${mention[2]}_${mention[3]}`, 2);
   return entries
     .map((entry) => {
-      const overlap = Math.max(0, ...entry._tokens.map((t) => jaccard(query, t)));
+      const overlap = Math.max(
+        0,
+        ...entry._tokens.map((t) => jaccard(query, t)),
+      );
       return { entry, score: overlap + (boosts.get(entry.id) || 0) };
     })
     .sort((a, b) => b.score - a.score);
@@ -128,12 +210,16 @@ export async function answerOffline(question, { aoi, cellId, lang } = {}) {
         (entry.questions?.[language] || entry.questions?.en)?.length,
     )
     .slice(0, SUGGESTIONS)
-    .map(
-      ({ entry }) => (entry.questions[language] || entry.questions.en)[0],
-    );
-  const base = help?.answer?.[language] || help?.answer?.en || NO_HELP[language];
+    .map(({ entry }) => (entry.questions[language] || entry.questions.en)[0]);
+  const base =
+    help?.answer?.[language] || help?.answer?.en || NO_HELP[language];
   return {
-    answer: [base, '', TRY_PREFIX[language], ...suggestions.map((q) => `• ${q}`)].join('\n'),
+    answer: [
+      base,
+      '',
+      TRY_PREFIX[language],
+      ...suggestions.map((q) => `• ${q}`),
+    ].join('\n'),
     dir: language === 'ur' ? 'rtl' : 'ltr',
     footer: (help?.tools || [])
       .map(({ tool, args }) => describeCall(tool, args))

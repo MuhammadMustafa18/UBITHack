@@ -29,50 +29,16 @@ const CELL_ID_SCHEMA = {
   description: 'Grid cell id such as "sukkur:12:7".',
 };
 const LANG_SCHEMA = { type: 'string', enum: ['en', 'ur'] };
-const NODE_FS = 'node:fs/promises';
-const NODE_PATH = 'node:path';
-
-let nodeFetchPromise = null;
-
-function isNode() {
-  return !!globalThis.process?.versions?.node;
-}
-
-function nodeFetch() {
-  nodeFetchPromise ??= Promise.all([
-    import(/* @vite-ignore */ NODE_FS),
-    import(/* @vite-ignore */ NODE_PATH),
-  ]).then(([{ readFile }, path]) => {
-    const root = path.resolve(process.cwd(), 'public', 'data', 'agahi');
-    return async (url) => {
-      const rel = String(url).split('data/agahi/').pop();
-      const file = path.resolve(root, rel);
-      if (!file.startsWith(root + path.sep)) return { ok: false, status: 404 };
-      try {
-        const text = await readFile(file, 'utf8');
-        return { ok: true, status: 200, json: async () => JSON.parse(text) };
-      } catch {
-        return { ok: false, status: 404 };
-      }
-    };
-  });
-  return nodeFetchPromise;
-}
-
-async function fetchImpl() {
-  return isNode() ? nodeFetch() : undefined;
-}
-
-async function gridFor(aoi) {
+async function gridFor(aoi, fetchImpl) {
   try {
-    return await loadGrid(aoi, await fetchImpl());
+    return await loadGrid(aoi, fetchImpl);
   } catch {
     throw new ToolError('unavailable', `No risk grid is available for ${aoi}`);
   }
 }
 
-async function aoiAt(lat, lon) {
-  const aois = await loadAois(await fetchImpl()).catch(() => []);
+async function aoiAt(lat, lon, fetchImpl) {
+  const aois = await loadAois(fetchImpl).catch(() => []);
   const inside = aois
     .filter(
       ({ bbox: [west, south, east, north] }) =>
@@ -96,7 +62,9 @@ function bboxView(grid) {
 function explainSummary(explain) {
   const composite = explain.composite ?? {};
   const hazards = explain.hazards ?? composite.hazards ?? {};
-  const parts = HAZARDS.map((hazard) => `${hazard} ${hazards[hazard] ?? 'no data'}`);
+  const parts = HAZARDS.map(
+    (hazard) => `${hazard} ${hazards[hazard] ?? 'no data'}`,
+  );
   const drivers = composite.drivers?.length
     ? `; main drivers ${composite.drivers.join(', ')}`
     : '';
@@ -136,13 +104,14 @@ export const getClimateRisk = defineTool({
     },
     additionalProperties: false,
   },
-  async run(args) {
+  requires: ['app'],
+  async run(args, { services }) {
     let aoi;
     let id = args.cell_id;
     if (id) {
       aoi = id.split(':')[0];
     } else if (args.lat != null && args.lon != null) {
-      aoi = await aoiAt(args.lat, args.lon);
+      aoi = await aoiAt(args.lat, args.lon, services.app.fetch);
       if (!aoi)
         throw new ToolError(
           'invalid_arguments',
@@ -154,7 +123,7 @@ export const getClimateRisk = defineTool({
         'Give either cell_id, or lat and lon',
       );
     }
-    const grid = await gridFor(aoi);
+    const grid = await gridFor(aoi, services.app.fetch);
     if (!id) {
       id = cellAt(grid, args.lat, args.lon)?.id;
       if (!id)
@@ -195,8 +164,9 @@ export const rankClimateRisk = defineTool({
     required: ['aoi'],
     additionalProperties: false,
   },
-  async run(args) {
-    const grid = await gridFor(args.aoi);
+  requires: ['app'],
+  async run(args, { services }) {
+    const grid = await gridFor(args.aoi, services.app.fetch);
     const hazard = args.hazard ?? 'composite';
     const rows = rankCells(grid, { hazard, limit: args.limit ?? 10 });
     const lines = rows.map(
@@ -225,8 +195,9 @@ export const getAoiRiskSummary = defineTool({
     required: ['aoi'],
     additionalProperties: false,
   },
-  async run(args) {
-    const grid = await gridFor(args.aoi);
+  requires: ['app'],
+  async run(args, { services }) {
+    const grid = await gridFor(args.aoi, services.app.fetch);
     const summary = aoiSummary(grid);
     return {
       summary: summaryText(summary),
@@ -250,16 +221,23 @@ export const getClimateAdvisory = defineTool({
     properties: { cell_id: CELL_ID_SCHEMA, aoi: AOI_SCHEMA, lang: LANG_SCHEMA },
     additionalProperties: false,
   },
-  async run(args) {
+  requires: ['app'],
+  async run(args, { services }) {
     const lang = args.lang ?? 'en';
     if (!args.cell_id && !args.aoi)
       throw new ToolError('invalid_arguments', 'Give either cell_id or aoi');
-    const grid = await gridFor(args.cell_id?.split(':')[0] ?? args.aoi);
+    const grid = await gridFor(
+      args.cell_id?.split(':')[0] ?? args.aoi,
+      services.app.fetch,
+    );
     let input;
     if (args.cell_id) {
       input = cellExplain(grid, args.cell_id);
       if (!input)
-        throw new ToolError('invalid_arguments', `No cell with id ${args.cell_id}`);
+        throw new ToolError(
+          'invalid_arguments',
+          `No cell with id ${args.cell_id}`,
+        );
     } else {
       input = aoiSummary(grid);
     }
@@ -280,11 +258,18 @@ export const CLIMATE_TOOLS = Object.freeze([
   getClimateAdvisory,
 ]);
 
-export async function runClimateTool(name, args = {}, { signal } = {}) {
+export async function runClimateTool(
+  name,
+  args = {},
+  {
+    signal,
+    services = { app: { fetch: (...args) => globalThis.fetch(...args) } },
+  } = {},
+) {
   const tool = CLIMATE_TOOLS.find((item) => item.name === name);
   if (!tool) throw new ToolError('unsupported', `No tool named ${name}`);
   const problems = validateValue(tool.inputSchema, args);
   if (problems.length)
     throw new ToolError('invalid_arguments', problems.join('; '));
-  return tool.run(args, { services: {}, signal });
+  return tool.run(args, { services, signal });
 }

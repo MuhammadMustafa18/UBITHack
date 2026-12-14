@@ -127,109 +127,57 @@ export function createMilitarySource({
   fetchImpl = defaultFetch,
   now = () => Date.now(),
 } = {}) {
+  async function snapshotResponse(signal) {
+    const result = await readResponse(
+      fetchImpl,
+      '/api/military',
+      { signal },
+      'Military aircraft',
+    );
+    if (!result.response.ok)
+      throw httpError(result.response, 'Military aircraft');
+    return result;
+  }
   return {
-    label: 'Disaster Relief Fleet (NDMA / Army Aviation)',
+    // i18n-ignore: provider feed name, replaced by X-Feed-Source when supplied
+    label: 'Military aircraft',
     async getIdentities(_query = {}, { signal } = {}) {
-      return [
-        {
-          reference: 'pk_mi17_01',
-          callsign: 'RESCUE-MI17',
-          type: 'Mi-17 Evac',
-        },
-        {
-          reference: 'pk_r1122_02',
-          callsign: 'R1122-AIR',
-          type: 'Bell 412 SAR',
-        },
-        {
-          reference: 'pk_c130_03',
-          callsign: 'NDMA-SUPPLY',
-          type: 'C-130 Drop',
-        },
-        {
-          reference: 'pk_uav_04',
-          callsign: 'UAV-RECON',
-          type: 'Bayraktar TB2',
-        },
-      ];
+      const { payload } = await snapshotResponse(signal);
+      return readsbIdentities(payload);
     },
     async getSnapshot(_query = {}, { signal } = {}) {
-      const curTime = now();
-      const tSec = (curTime / 1000) % 3600;
-      const rows = [
-        {
-          hex: 'pk_mi17_01',
-          flight: 'RESCUE-01',
-          lat: 34.015 + 0.03 * Math.sin(tSec * 0.04),
-          lon: 71.975 + 0.04 * Math.cos(tSec * 0.04),
-          alt_baro: 3200,
-          gs: 110,
-          track: (tSec * 2.8) % 360,
-          category: 7,
-          t: 'MI17',
-        },
-        {
-          hex: 'pk_r1122_02',
-          flight: 'R1122-SAR',
-          lat: 34.15 + 0.03 * Math.cos(tSec * 0.035),
-          lon: 71.74 + 0.04 * Math.sin(tSec * 0.035),
-          alt_baro: 2800,
-          gs: 95,
-          track: (tSec * 2.3) % 360,
-          category: 7,
-          t: 'B412',
-        },
-        {
-          hex: 'pk_c130_03',
-          flight: 'NDMA-AIR-03',
-          lat: 30.7 + 0.08 * Math.sin(tSec * 0.02),
-          lon: 70.85 + 0.09 * Math.cos(tSec * 0.02),
-          alt_baro: 6500,
-          gs: 240,
-          track: (tSec * 1.7) % 360,
-          category: 1,
-          t: 'C130',
-        },
-        {
-          hex: 'pk_uav_04',
-          flight: 'NDMA-UAV-01',
-          lat: 27.7 + 0.04 * Math.sin(tSec * 0.05),
-          lon: 68.86 + 0.05 * Math.cos(tSec * 0.05),
-          alt_baro: 4200,
-          gs: 80,
-          track: (tSec * 3.4) % 360,
-          category: 14,
-          t: 'UAV',
-        },
-      ];
+      const { response, payload } = await snapshotResponse(signal);
+      const receivedAtMs = now();
+      const ageMs = Math.max(0, finite(header(response, 'x-feed-age-ms')) ?? 0);
       return {
-        source: 'NDMA / Army Aviation Relief Dispatch',
-        observedAtMs: curTime,
-        now: curTime,
-        status: 200,
-        records: rows.map((r) => ({
-          id: r.hex,
-          reference: r.hex,
-          latitude: r.lat,
-          longitude: r.lon,
-          callsign: r.flight,
-          originCountry: 'Pakistan',
-          positionTimeMs: curTime,
-          contactTimeMs: curTime,
-          baroAltitudeM: r.alt_baro * 0.3048,
-          ellipsoidAltitudeM: r.alt_baro * 0.3048,
-          onGround: false,
-          speedMps: r.gs * 0.514444,
-          courseDeg: r.track,
-          verticalRateMps: 0,
-          category: r.category,
-          typeCode: r.t,
-          operator: 'Disaster Relief & Rescue Ops',
-        })),
+        ...readsbSnapshot(payload, {
+          observedAtMs: receivedAtMs - ageMs,
+          source: feedSource(response, 'Military aircraft'),
+          stale: header(response, 'x-feed-cache') === 'STALE',
+          now: receivedAtMs,
+        }),
+        status: response.status,
       };
     },
     async getTrack(reference, { signal } = {}) {
-      return { records: [] };
+      const { response, payload } = await readResponse(
+        fetchImpl,
+        '/api/military/track?hex=' + encodeURIComponent(reference),
+        { signal },
+        'Military aircraft',
+      );
+      if (!response.ok) throw httpError(response, 'Military aircraft');
+      const baseTimeMs = epoch(finite(payload?.timestamp) * 1000);
+      return {
+        records:
+          baseTimeMs == null
+            ? []
+            : normalizeAircraftTrack(payload?.trace, {
+                baseTimeMs,
+                readsb: true,
+              }),
+        complete: false,
+      };
     },
   };
 }

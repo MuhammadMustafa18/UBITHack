@@ -64,6 +64,11 @@ export function createDefaultMapSources({
                 id: 'osm',
                 message: 'Esri Satellite is unavailable; using OSM',
               },
+              tileFailureFallback: {
+                id: 'osm',
+                threshold: 2,
+                message: 'Esri Satellite tile requests failed; using OSM',
+              },
             }
           : {}),
       };

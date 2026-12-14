@@ -203,10 +203,29 @@ export function createOverpassAlprSource({
 } = {}) {
   async function fetchAlprNodes(box, signal) {
     signal?.throwIfAborted();
+    if (
+      !validTileBounds(box) ||
+      box.north - box.south > MAX_VIEWPORT_DEGREES ||
+      box.east - box.west > MAX_VIEWPORT_DEGREES
+    )
+      throw new TypeError('ALPR requires a bounded city viewport');
+    const response = await fetchImpl(OVERPASS_URL, {
+      method: 'POST',
+      body: new URLSearchParams({
+        data: buildOverpassQuery(box.south, box.west, box.north, box.east),
+      }),
+      signal,
+    });
+    signal?.throwIfAborted();
+    if (!response.ok) throw new Error(`Overpass HTTP ${response.status}`);
+    const payload = await response.json();
+    signal?.throwIfAborted();
+    if (!Array.isArray(payload?.elements))
+      throw new TypeError('Malformed Overpass response');
     return {
-      records: [],
+      records: payload.elements.map(normalizeAlprNode).filter(Boolean),
       stale: false,
-      saturated: false,
+      saturated: payload.elements.length >= QUERY_LIMIT,
     };
   }
   return {

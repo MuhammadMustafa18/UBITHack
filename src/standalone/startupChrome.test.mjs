@@ -75,14 +75,14 @@ async function flush() {
 
 test('welcome waits for restoration, minimum delay, and the cover transition', async () => {
   const f = fixture();
-  f.fire(1000);
+  f.fire(250);
   await flush();
   assert.deepEqual(f.events, []);
   f.restored();
   await flush();
   assert.deepEqual(f.events, ['hidden']);
   f.listeners.get('transitionend')();
-  f.fire(900);
+  f.fire(150);
   assert.deepEqual(f.events, ['hidden', 'welcome']);
   await f.stop();
   assert.deepEqual(f.events.slice(-2), ['welcome:destroy', 'settings:destroy']);
@@ -92,9 +92,9 @@ test('welcome waits for restoration, minimum delay, and the cover transition', a
 test('reduced motion uses the bounded fallback after the cover hides', async () => {
   const f = fixture();
   f.restored();
-  f.fire(1000);
+  f.fire(250);
   await flush();
-  f.fire(900);
+  f.fire(150);
   assert.deepEqual(f.events, ['hidden', 'welcome']);
   await f.stop();
 });
@@ -105,8 +105,8 @@ test('shutdown while restore is pending never reveals late welcome UI', async ()
   await f.stop();
   f.restored();
   await flush();
-  f.fire(1000);
-  f.fire(900);
+  f.fire(250);
+  f.fire(150);
   assert.deepEqual(f.events, ['settings:destroy']);
   assert.equal(f.listeners.size, 0);
   assert.equal(f.timers.size, 0);
@@ -115,12 +115,12 @@ test('shutdown while restore is pending never reveals late welcome UI', async ()
 test('shutdown during the cover transition cancels the listener and fallback', async () => {
   const f = fixture();
   f.restored();
-  f.fire(1000);
+  f.fire(250);
   await flush();
   const transition = f.listeners.get('transitionend');
   f.controller.abort();
   await f.stop();
   transition();
-  f.fire(900);
+  f.fire(150);
   assert.deepEqual(f.events, ['hidden', 'settings:destroy']);
 });

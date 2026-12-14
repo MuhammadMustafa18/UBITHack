@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -19,20 +20,13 @@ const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 function testFilesOnDisk(root) {
   // Build outputs and dependencies are not places a contributor writes a test,
   // and walking them would be slow enough to matter. Everything else counts.
-  const skip = new Set(['node_modules', 'dist', 'build', 'public']);
-  const found = [];
-  const visit = (directory) => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name.startsWith('.') || skip.has(entry.name)) continue;
-      const absolute = path.join(directory, entry.name);
-      if (entry.isDirectory()) visit(absolute);
-      else if (entry.isFile() && entry.name.endsWith('.test.mjs')) {
-        found.push(path.relative(root, absolute).split(path.sep).join('/'));
-      }
-    }
-  };
-  visit(root);
-  return found.sort();
+  // Git's inventory includes new contributor files but excludes ignored scratch
+  // checkouts, dependencies and generated outputs.
+  return execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+    cwd: root, encoding: 'utf8',
+  }).split('\0').filter((file) =>
+    file.endsWith('.test.mjs') && existsSync(path.join(root, file)),
+  ).sort();
 }
 
 test('unit runner serializes only GC-bracketed allocation microbenchmarks', () => {

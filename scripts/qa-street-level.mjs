@@ -425,8 +425,14 @@ async function clickPanelControl(page, selector, { timeout = 5_000 } = {}) {
 
 /** Load the app and clear the first-run dialog. */
 export async function boot(page, url) {
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const mapUrl = new URL(url);
+  if (mapUrl.pathname === '/') mapUrl.pathname = '/map';
+  await page.goto(mapUrl.href, { waitUntil: 'domcontentloaded' });
   await clearFirstRun(page);
+  if (await page.$('.cd-header [data-act="tools"]')) {
+    await page.click('#cd-tab-more');
+    await page.click('.cd-more-menu [data-act="tools"]');
+  }
 }
 
 function readPanel(page) {

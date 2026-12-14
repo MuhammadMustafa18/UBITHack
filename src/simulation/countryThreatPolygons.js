@@ -11,6 +11,7 @@ import * as Cesium from 'cesium';
 export const THREAT_LEVELS = {
   CRITICAL: {
     level: 4,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'CRITICAL INUNDATION',
     badgeClass: 'threat-critical',
     fillColor: '#d90429',
@@ -21,6 +22,7 @@ export const THREAT_LEVELS = {
   },
   HIGH: {
     level: 3,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'HIGH THREAT',
     badgeClass: 'threat-high',
     fillColor: '#ff6f00',
@@ -31,6 +33,7 @@ export const THREAT_LEVELS = {
   },
   MODERATE: {
     level: 2,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'MODERATE WATCH',
     badgeClass: 'threat-moderate',
     fillColor: '#ffb703',
@@ -41,6 +44,7 @@ export const THREAT_LEVELS = {
   },
   LOW: {
     level: 1,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'LOW ADVISORY',
     badgeClass: 'threat-low',
     fillColor: '#0288d1',
@@ -51,6 +55,7 @@ export const THREAT_LEVELS = {
   },
   SECURE: {
     level: 0,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'SECURE / STAGING',
     badgeClass: 'threat-secure',
     fillColor: '#2e7d32',
@@ -64,6 +69,7 @@ export const THREAT_LEVELS = {
 export const COMMUNITY_BANDS = {
   high: {
     level: 3,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'HIGH EXPOSURE',
     badgeClass: 'threat-high',
     fillColor: '#ff6f00',
@@ -73,6 +79,7 @@ export const COMMUNITY_BANDS = {
   },
   medium: {
     level: 2,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'MEDIUM EXPOSURE',
     badgeClass: 'threat-moderate',
     fillColor: '#ffb703',
@@ -82,6 +89,7 @@ export const COMMUNITY_BANDS = {
   },
   low: {
     level: 1,
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     label: 'LOW EXPOSURE',
     badgeClass: 'threat-low',
     fillColor: '#0288d1',
@@ -518,6 +526,7 @@ export class CountryThreatPolygons {
     this.viewer = viewer;
     this.floodEngine = floodEngine;
     this.active = false;
+    this.visible = true;
     this.hoveredRegion = null;
 
     this._entities = new Map();
@@ -560,7 +569,14 @@ export class CountryThreatPolygons {
     }
   }
 
+  setVisible(visible) {
+    this.visible = !!visible;
+    if (this.visible && this.floodEngine?.active) this.enable();
+    else this.disable();
+  }
+
   enable() {
+    if (!this.visible || this.active) return;
     this.active = true;
     this._createPolygons();
     this._bindHoverEvents();
@@ -856,6 +872,7 @@ export class CountryThreatPolygons {
       reg.population * (reg.demographics.elderlyPct / 100),
     );
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this._tooltipEl.innerHTML = `
       <div class="threat-tooltip-header">
         <div class="threat-tooltip-title-col">

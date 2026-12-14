@@ -336,6 +336,13 @@ test('classification identities include positionless aircraft without admitting 
   assert.equal(snapshot.complete, false);
 });
 
+test('military tracks without a source epoch do not invent observation times', async () => {
+  const source = createMilitarySource({
+    fetchImpl: async () => response({ trace: [[10, 30, -97, 1000]] }),
+  });
+  assert.deepEqual((await source.getTrack('abc123')).records, []);
+});
+
 test('identity lookup validates its response and honors body-parse cancellation', async () => {
   const malformed = createMilitarySource({
     fetchImpl: async () => response({ ac: [{}] }),

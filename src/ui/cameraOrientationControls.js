@@ -37,6 +37,23 @@ export function pickViewTarget(viewer) {
   const center = new Cesium.Cartesian2(width / 2, height / 2);
   let target = null;
 
+  // A shown globe has current ray geometry; depth can still describe the previous camera frame.
+  if (scene.globe?.show && typeof camera.getPickRay === 'function') {
+    try {
+      target = scene.globe.pick(camera.getPickRay(center), scene);
+    } catch {
+      target = null;
+    }
+    if (isPickedWorldPosition(target)) return target;
+    // During tile loading the depth buffer may describe empty space below ground.
+    try {
+      target = camera.pickEllipsoid?.(center, Cesium.Ellipsoid.WGS84);
+    } catch {
+      target = null;
+    }
+    return isPickedWorldPosition(target) ? target : null;
+  }
+
   if (scene.pickPositionSupported && typeof scene.pickPosition === 'function') {
     try {
       target = scene.pickPosition(center);

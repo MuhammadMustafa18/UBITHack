@@ -28,10 +28,10 @@ try {
   });
   const results = await page.evaluate(async () => {
     const manager = window.__godsEyeView.dataManager;
-    const entry = document.querySelector(
-      'script[type="module"][src*="/src/main.js"]',
+    const { getMapApplication } = await import(
+      document.querySelector('script[src*="/src/entry.js"]').src
     );
-    const { application } = await import(entry.src);
+    const application = await getMapApplication();
     const { presentation } = application.getComponents().data;
     const container = presentation.panel._toggleContainer;
     const id = 'qa-panel-lifecycle';

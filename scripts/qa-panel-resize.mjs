@@ -89,6 +89,7 @@ async function main() {
   const args = process.argv.slice(2);
   const urlIndex = args.indexOf('--url');
   const url = urlIndex >= 0 ? args[urlIndex + 1] : 'http://localhost:4173';
+  const mapUrl = new URL('/map', url).href;
   if (args.includes('--fail-on-retry')) process.env.QA_FAIL_ON_RETRY = '1';
   const browser = await puppeteer.launch({
     headless: true,
@@ -106,7 +107,7 @@ async function main() {
     await hookRenderErrors(page);
 
     const boot = async () => {
-      await page.goto(`${url}/`, { waitUntil: 'domcontentloaded' });
+      await page.goto(mapUrl, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.__godsEyeView?.viewer, {
         timeout: 90_000,
       });
@@ -115,6 +116,10 @@ async function main() {
         document.querySelector('.first-run-explore')?.click();
       });
       await page.keyboard.press('Escape');
+      if (await page.$('.cd-header [data-act="tools"]')) {
+        await page.click('#cd-tab-more');
+        await page.click('.cd-more-menu [data-act="tools"]');
+      }
       await page.evaluate(() => {
         document.getElementById('first-run-launcher')?.remove();
         for (const node of document.querySelectorAll('[class*=first-run]'))
@@ -185,7 +190,7 @@ async function main() {
     };
     const drag = (from, dx, dy) => dragPointer(page, from, dx, dy);
 
-    await page.goto(`${url}/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(mapUrl, { waitUntil: 'domcontentloaded' });
     await page.evaluate((key) => {
       localStorage.removeItem(key);
       localStorage.removeItem('godsEyeView.v8.panelFloatHintShown');
@@ -252,9 +257,14 @@ async function main() {
       2,
       `lifted left (${moved})`,
     );
+    const toolbarBottomAtLift = await page.evaluate(
+      () =>
+        document.getElementById('cd-header')?.getBoundingClientRect().bottom ||
+        0,
+    );
     near(
       lifted.top,
-      Math.max(6, pressed.top - 100),
+      Math.max(6, toolbarBottomAtLift + 6, pressed.top - 100),
       2,
       `lifted top (${moved})`,
     );
@@ -298,11 +308,21 @@ async function main() {
     );
     console.log('PASS: header drag lifts CCTV out of the rail');
 
-    // Park near the top: the voice dock would cover the south corners once
-    // the loop below has grown the window.
+    // Leave room for all north-growing gestures below the fixed toolbar,
+    // while keeping the south corners clear of the voice dock.
     {
       const header = await headerPoint();
-      await drag(header, 0, 120 - header.y);
+      const panel = await readPanel();
+      const toolbarBottom = await page.evaluate(
+        () =>
+          document.getElementById('cd-header')?.getBoundingClientRect()
+            .bottom || 0,
+      );
+      const northGrowth =
+        RESIZE_DIRECTIONS.filter((dir) => dir.includes('n')).length * 40;
+      const headerTarget =
+        toolbarBottom + 18 + northGrowth + header.y - panel.top;
+      await drag(header, 0, headerTarget - header.y);
     }
 
     const limits = {
@@ -323,6 +343,10 @@ async function main() {
           : '';
         return `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ''}.${[...node.classList].join('.')}${dirAttr}`;
       }, point);
+      assert.ok(
+        hit.includes(`[data-dir=${dir}]`),
+        `${dir} handle is covered by ${hit}`,
+      );
       await drag(point, dx, dy);
       const after = await readPanel();
       const expected = resizeBox(before, dir, dx, dy, limits);

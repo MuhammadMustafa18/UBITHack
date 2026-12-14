@@ -54,7 +54,9 @@ export class FloodSimulationEngine {
   }
 
   _generateSimulationId(key = 'GLACIER') {
-    const code = String(key || 'SIM').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const code = String(key || 'SIM')
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '');
     const rand = Math.floor(1000 + Math.random() * 9000);
     return `SIM-PK-${code}-${rand}`;
   }
@@ -303,7 +305,8 @@ export class FloodSimulationEngine {
       : currentWp.status || 'PROPAGATING';
 
     return {
-      simulationId: this.simulationId || this._generateSimulationId(this.scenarioKey),
+      simulationId:
+        this.simulationId || this._generateSimulationId(this.scenarioKey),
       active: this.active,
       playing: this.playing,
       timeScale: this.timeScale,
@@ -490,12 +493,17 @@ export class FloodSimulationEngine {
           new Cesium.CallbackProperty(() => {
             // Live pulsing hydraulic surge waves so water constantly ripples and flows
             const wave = Math.sin(Date.now() * 0.005) * 0.12;
-            const lastWpHours = this.waypoints?.[this.waypoints.length - 1]?.timeHours || 168;
-            const recede = this.simHours > lastWpHours
-              ? Math.max(0.35, 1.0 - ((this.simHours - lastWpHours) / 96.0) * 0.65)
-              : 1.0;
+            const lastWpHours =
+              this.waypoints?.[this.waypoints.length - 1]?.timeHours || 168;
+            const recede =
+              this.simHours > lastWpHours
+                ? Math.max(
+                    0.35,
+                    1.0 - ((this.simHours - lastWpHours) / 96.0) * 0.65,
+                  )
+                : 1.0;
             return Cesium.Color.fromCssColorString('#0077b6').withAlpha(
-              (0.70 + wave) * recede,
+              (0.7 + wave) * recede,
             );
           }, false),
         ),

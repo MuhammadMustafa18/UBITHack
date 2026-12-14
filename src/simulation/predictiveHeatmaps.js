@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module simulation/predictiveHeatmaps
  * @description Predictive downstream affected-area polygon heatmaps for CesiumJS.
@@ -182,7 +183,7 @@ export class PredictiveHeatmaps {
         ? `${labelPrefix}\n${wp.name}\nWindow: ${Math.max(0, wp.windowH[0] - tel.simHours).toFixed(1)}–${Math.max(0, wp.windowH[1] - tel.simHours).toFixed(1)} h (illustrative)\n≈${Math.round(wp.population).toLocaleString()} people (WorldPop)`
         : `${labelPrefix}\n${wp.name}\nETA: T+${etaFormatted} | Est: ${estDischarge.toLocaleString()} Cfs`;
 
-      const labelEntity = this.viewer.entities.add({
+      const labelEntity = addWorldTextEntity(this.viewer, {
         name: `Label - ${wp.name}`,
         position: Cesium.Cartesian3.fromDegrees(
           wp.lon,
@@ -196,28 +197,7 @@ export class PredictiveHeatmaps {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: labelText,
-          font: 'bold 12.5px "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#1e2124'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor:
-            tier === 'critical'
-              ? Cesium.Color.fromCssColorString('#b71c1c').withAlpha(0.88)
-              : Cesium.Color.fromCssColorString('#e65100').withAlpha(0.85),
-          backgroundPadding: new Cesium.Cartesian2(8, 5),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -14),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 4.5e6, 0.45),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
-            0.0,
-            4.5e6,
-          ),
-        },
+        worldText: { text: labelText },
       });
       this._entities.push(labelEntity);
     });

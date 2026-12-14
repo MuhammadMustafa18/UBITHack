@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module simulation/demographicHeatmapEngine
  * @description Dynamic Demographic & Risk Heatmap Engine for Pakistan.
@@ -18,7 +19,8 @@ export const HEATMAP_MODES = {
     iconSvg: `<svg viewBox="0 0 24 24" class="heatmap-mode-svg"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>`,
     unit: 'Total Inhabitants',
     scaleLabel: 'Low (1.8M) → High (21.5M)',
-    description: 'Grid-level census population density & high-exposure urban clusters',
+    description:
+      'Grid-level census population density & high-exposure urban clusters',
   },
   age: {
     id: 'age',
@@ -26,7 +28,8 @@ export const HEATMAP_MODES = {
     iconSvg: `<svg viewBox="0 0 24 24" class="heatmap-mode-svg"><path fill="currentColor" d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 12c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>`,
     unit: '% Vulnerable (Children <5 & Elderly >65)',
     scaleLabel: '38% → 46.2% Dependent Ratio',
-    description: 'Vulnerable demographic clusters requiring priority evacuation assistance',
+    description:
+      'Vulnerable demographic clusters requiring priority evacuation assistance',
   },
   resources: {
     id: 'resources',
@@ -34,7 +37,8 @@ export const HEATMAP_MODES = {
     iconSvg: `<svg viewBox="0 0 24 24" class="heatmap-mode-svg"><path fill="currentColor" d="M19 10.5V7c0-.55-.45-1-1-1H6c-.55 0-1 .45-1 1v3.5l-2 2V19c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-5.5l-2-2zM12 9a2 2 0 1 1-2 2 2 2 0 0 1 2-2z"/></svg>`,
     unit: 'Relief Staging Capacity Score',
     scaleLabel: 'Scattered Logistics → High Staging Hubs',
-    description: 'Pre-positioned swift-water rescue craft, shelter camps, medical & air assets',
+    description:
+      'Pre-positioned swift-water rescue craft, shelter camps, medical & air assets',
   },
   risk: {
     id: 'risk',
@@ -42,7 +46,8 @@ export const HEATMAP_MODES = {
     iconSvg: `<svg viewBox="0 0 24 24" class="heatmap-mode-svg"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>`,
     unit: 'Vulnerability Score (0 - 100)',
     scaleLabel: 'Low Advisory → Critical Inundation Alert',
-    description: 'Multi-hazard climate, floodway rupture & historical inundation probability',
+    description:
+      'Multi-hazard climate, floodway rupture & historical inundation probability',
   },
 };
 
@@ -129,7 +134,7 @@ export class DemographicHeatmapEngine {
 
       // Center Pin / Value Label
       const [cLat, cLon] = reg.center;
-      const label = this.viewer.entities.add({
+      const label = addWorldTextEntity(this.viewer, {
         name: `Label: ${reg.name}`,
         position: Cesium.Cartesian3.fromDegrees(cLon, cLat, 450),
         point: {
@@ -139,22 +144,7 @@ export class DemographicHeatmapEngine {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `${reg.name}\n${metric.badgeText}`,
-          font: '600 11.5px "Space Grotesk", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#17171c'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#17171c').withAlpha(0.88),
-          backgroundPadding: new Cesium.Cartesian2(8, 5),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -12),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.4),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0.0, 4.5e6),
-        },
+        worldText: { text: `${reg.name}\n${metric.badgeText}` },
       });
 
       label.demographicData = {
@@ -170,7 +160,10 @@ export class DemographicHeatmapEngine {
     if (mode === 'population') {
       // Scale: 1.8M to 21.5M
       const pop = reg.population || 3000000;
-      const norm = Math.min(1.0, Math.max(0.0, (pop - 1800000) / (21500000 - 1800000)));
+      const norm = Math.min(
+        1.0,
+        Math.max(0.0, (pop - 1800000) / (21500000 - 1800000)),
+      );
 
       // Color ramp: Soft Stone / Steel Blue -> Indigo -> Deep Violet / Near Black
       let fillColor;
@@ -197,6 +190,7 @@ export class DemographicHeatmapEngine {
       return {
         fillColor,
         outlineColor,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: `${(pop / 1000000).toFixed(1)}M People`,
         badgeText: `${(pop / 1000000).toFixed(1)}M (${grade})`,
         value: pop,
@@ -217,7 +211,7 @@ export class DemographicHeatmapEngine {
       let grade;
 
       if (totalVulnerablePct >= 45.0) {
-        fillColor = Cesium.Color.fromCssColorString('#ea580c').withAlpha(0.40);
+        fillColor = Cesium.Color.fromCssColorString('#ea580c').withAlpha(0.4);
         outlineColor = Cesium.Color.fromCssColorString('#fb923c');
         grade = 'CRITICAL DEPENDENCY';
       } else if (totalVulnerablePct >= 42.0) {
@@ -233,6 +227,7 @@ export class DemographicHeatmapEngine {
       return {
         fillColor,
         outlineColor,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: `${totalVulnerablePct.toFixed(1)}% Vulnerable`,
         badgeText: `${totalVulnerablePct.toFixed(1)}% (<5 & >65)`,
         value: totalVulnerablePct,
@@ -336,7 +331,9 @@ export class DemographicHeatmapEngine {
     this._unbindEvents();
     if (!this.viewer || !this.viewer.scene) return;
 
-    this._hoverHandler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
+    this._hoverHandler = new Cesium.ScreenSpaceEventHandler(
+      this.viewer.scene.canvas,
+    );
 
     this._hoverHandler.setInputAction((movement) => {
       const picked = this.viewer.scene.pick(movement.endPosition);
@@ -373,6 +370,7 @@ export class DemographicHeatmapEngine {
     const demo = region.demographics || {};
     const res = region.resources || {};
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this._tooltipEl.innerHTML = `
       <div class="demo-tooltip-header">
         <div class="demo-tooltip-title">${region.name}</div>

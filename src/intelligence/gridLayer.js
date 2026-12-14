@@ -3,9 +3,13 @@ import { loadGrid } from './gridStore.js';
 import { cellExplain } from './queries.js';
 
 const BAND_COLORS = [
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 25, hex: '#2e7d32', label: 'Low' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 45, hex: '#f9a825', label: 'Moderate' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 70, hex: '#ef6c00', label: 'Elevated' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: Infinity, hex: '#c62828', label: 'High' },
 ];
 const NO_DATA_HEX = '#9e9e9e';
@@ -25,7 +29,8 @@ const PIPELINE_LABELS = { gee: 'GEE', openmeteo: 'Open-Meteo fallback' };
 const LEGEND_CHEVRON =
   '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const cesiumColor = (hex, alpha) => Cesium.Color.fromCssColorString(hex).withAlpha(alpha);
+const cesiumColor = (hex, alpha) =>
+  Cesium.Color.fromCssColorString(hex).withAlpha(alpha);
 
 export const bandForScore = (score) => {
   if (!Number.isFinite(score)) return null;
@@ -39,7 +44,9 @@ const scoreFor = (cell, hazard) => {
 
 const colorFor = (score) => {
   const band = bandForScore(score);
-  return band ? cesiumColor(band.hex, FILL_ALPHA) : cesiumColor(NO_DATA_HEX, NO_DATA_ALPHA);
+  return band
+    ? cesiumColor(band.hex, FILL_ALPHA)
+    : cesiumColor(NO_DATA_HEX, NO_DATA_ALPHA);
 };
 
 export class RiskGridLayer {
@@ -77,7 +84,8 @@ export class RiskGridLayer {
       this.handler = null;
     }
     if (this.primitive) {
-      if (!this.viewer.isDestroyed?.()) this.viewer.scene.primitives.remove(this.primitive);
+      if (!this.viewer.isDestroyed?.())
+        this.viewer.scene.primitives.remove(this.primitive);
       this.primitive = null;
     }
     this.legendEl?.remove();
@@ -115,10 +123,15 @@ export class RiskGridLayer {
         }),
     );
     const scene = this.viewer.scene;
-    const Ctor = Cesium.GroundPrimitive.isSupported(scene) ? Cesium.GroundPrimitive : Cesium.Primitive;
+    const Ctor = Cesium.GroundPrimitive.isSupported(scene)
+      ? Cesium.GroundPrimitive
+      : Cesium.Primitive;
     const options = { geometryInstances: instances, asynchronous: false };
     if (Ctor === Cesium.Primitive) {
-      options.appearance = new Cesium.PerInstanceColorAppearance({ translucent: true, flat: true });
+      options.appearance = new Cesium.PerInstanceColorAppearance({
+        translucent: true,
+        flat: true,
+      });
     }
     this.primitive = scene.primitives.add(new Ctor(options));
   }
@@ -155,9 +168,10 @@ export class RiskGridLayer {
     for (const cell of this.grid.cells) {
       const attrs = this.primitive.getGeometryInstanceAttributes(cell.id);
       if (!attrs) continue;
-      const color = cell.id === this.highlighted
-        ? colorFor(scoreFor(cell, this.hazard)).withAlpha(HIGHLIGHT_ALPHA)
-        : colorFor(scoreFor(cell, this.hazard));
+      const color =
+        cell.id === this.highlighted
+          ? colorFor(scoreFor(cell, this.hazard)).withAlpha(HIGHLIGHT_ALPHA)
+          : colorFor(scoreFor(cell, this.hazard));
       attrs.color = Cesium.ColorGeometryInstanceAttribute.toValue(color);
     }
   }
@@ -175,7 +189,9 @@ export class RiskGridLayer {
   flyTo() {
     if (!this.grid) return;
     const [west, south, east, north] = this.grid.bbox;
-    this.viewer.camera.flyTo({ destination: Cesium.Rectangle.fromDegrees(west, south, east, north) });
+    this.viewer.camera.flyTo({
+      destination: Cesium.Rectangle.fromDegrees(west, south, east, north),
+    });
   }
 
   bindEvents() {
@@ -190,7 +206,10 @@ export class RiskGridLayer {
       this.onCellClick?.(cellExplain(this.grid, id));
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
     this.handler.setInputAction((movement) => {
-      this.updateTooltip(this.pickCellId(movement.endPosition), movement.endPosition);
+      this.updateTooltip(
+        this.pickCellId(movement.endPosition),
+        movement.endPosition,
+      );
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
   }
 
@@ -211,6 +230,7 @@ export class RiskGridLayer {
     }
     const score = scoreFor(cell, this.hazard);
     const band = bandForScore(score);
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     el.textContent = band ? `${Math.round(score)} · ${band.label}` : 'No data';
     const rect = this.viewer.scene.canvas.getBoundingClientRect();
     el.style.left = `${rect.left + position.x + 14}px`;
@@ -240,7 +260,12 @@ export class RiskGridLayer {
       `<div class="agahi-grid-legend-row lg-row">${swatchHtml}<span class="lg-label">${label}</span>${range ? `<span class="lg-range">${range}</span>` : ''}</div>`;
     const rows = BAND_COLORS.map((b, i) => {
       const prev = BAND_COLORS[i - 1]?.max;
-      const range = prev === undefined ? `&lt;${b.max}` : b.max === Infinity ? `≥${prev}` : `${prev}–${b.max}`;
+      const range =
+        prev === undefined
+          ? `&lt;${b.max}`
+          : b.max === Infinity
+            ? `≥${prev}`
+            : `${prev}–${b.max}`;
       return row(
         `<span class="agahi-grid-swatch lg-swatch" style="background:${b.hex};opacity:${FILL_ALPHA + 0.2}"></span>`,
         b.label,
@@ -254,6 +279,7 @@ export class RiskGridLayer {
     );
     const pipeline = PIPELINE_LABELS[this.grid.pipeline];
     this.legendEl.innerHTML =
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       `<div class="lg-head"><div class="lg-head-text"><span class="lg-kicker">Risk grid</span>` +
       `<span class="agahi-grid-legend-title lg-title">${HAZARD_LABELS[this.hazard] ?? this.hazard}</span></div>` +
       `<span class="lg-unit">0–100</span>` +
@@ -267,6 +293,11 @@ export class RiskGridLayer {
     this.legendEl.classList.toggle('lg-collapsed', collapsed);
     const button = this.legendEl.querySelector('.lg-toggle');
     button.setAttribute('aria-expanded', String(!collapsed));
-    button.setAttribute('aria-label', collapsed ? 'Expand legend' : 'Collapse legend');
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
+    button.setAttribute(
+      'aria-label',
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
+      collapsed ? 'Expand legend' : 'Collapse legend',
+    );
   }
 }

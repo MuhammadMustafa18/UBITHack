@@ -442,12 +442,20 @@ html:not([lang='en']) .panel-collapse-btn {
 }
 
 @keyframes loader-slide {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(250%); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-bar span { animation: none; width: 100%; opacity: 0.5; }
+  .loader-bar span {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
 }
 
 .loader-status {

@@ -28,7 +28,10 @@ function openAiRealtimeProxy({
     // (see server/providers/common/same-site.js and SECURITY.md).
     middlewares.use('/api/openai/hud-summary', sameSiteGated(handleHudSummary));
     middlewares.use('/api/agahi/copilot', sameSiteGated(handleAgahiCopilot));
-    middlewares.use('/api/openai/rescue-triage', sameSiteGated(handleRescueTriage));
+    middlewares.use(
+      '/api/openai/rescue-triage',
+      sameSiteGated(handleRescueTriage),
+    );
 
     middlewares.use(
       '/api/realtime/debug-log',

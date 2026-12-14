@@ -2810,7 +2810,7 @@ export function loadPakistanSourcesFromCatalog({
       name: String(item.name),
       city: String(item.city),
       cityId: String(item.cityId || 'pakistan'),
-      provider: String(item.provider || 'NDMA / Irrigation'),
+      provider: String(item.provider || 'Illustrative camera position'),
       lat: Number(item.lat),
       lon: Number(item.lon),
       headingDeg: Number(item.headingDeg || 0),
@@ -2822,9 +2822,9 @@ export function loadPakistanSourcesFromCatalog({
       groundElevationM: Number(item.groundElevationM || 100),
       feedType: 'synthetic',
       sourceKind: 'pakistan-barrage-cctv',
-      license: item.license || 'Public NDMA / Irrigation',
+      license: item.license || 'Illustrative fixture data',
       poseSource: 'curated',
-      status: 'active',
+      status: 'illustrative',
     });
   }
   console.log(`[CCTV] Loaded Pakistan Flood CCTV sources: ${cameras.length}`);

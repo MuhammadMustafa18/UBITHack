@@ -688,3 +688,28 @@ test('rapid tilt presses reverse direction and north-up keeps the requested tilt
   controls.destroy();
   assert.equal(viewer.scene.preUpdate.numberOfListeners, 0);
 });
+
+test('visible globe navigation uses current ray geometry instead of stale framebuffer depth', () => {
+  const stale = Cesium.Cartesian3.fromDegrees(10, 10);
+  const ground = Cesium.Cartesian3.fromDegrees(69, 30);
+  const { viewer } = createViewer({
+    target: ground,
+    pickPosition: () => stale,
+  });
+  viewer.scene.globe.show = true;
+  assert.deepEqual(pickViewTarget(viewer), ground);
+  viewer.scene.globe.show = false;
+  assert.deepEqual(pickViewTarget(viewer), stale);
+});
+
+test('visible globe with unloaded tiles falls back to the ellipsoid, not stale depth', () => {
+  const ground = Cesium.Cartesian3.fromDegrees(72, 34);
+  const stale = Cesium.Cartesian3.fromDegrees(72, 34, -5000);
+  const { viewer } = createViewer({
+    target: ground,
+    pickPosition: () => stale,
+  });
+  viewer.scene.globe.show = true;
+  viewer.scene.globe.pick = () => undefined;
+  assert.deepEqual(pickViewTarget(viewer), ground);
+});

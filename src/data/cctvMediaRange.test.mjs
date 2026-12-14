@@ -366,6 +366,7 @@ test('a client that disconnects mid-stream stops the upstream read', async (t) =
   // A live feed with no end of its own, counting what it is asked to produce.
   let produced = 0;
   let stopped = false;
+  const upstreamReleased = Promise.withResolvers();
   const endlessBody = () =>
     Readable.toWeb(
       Readable.from(
@@ -378,6 +379,7 @@ test('a client that disconnects mid-stream stops the upstream read', async (t) =
             }
           } finally {
             stopped = true;
+            upstreamReleased.resolve();
           }
         })(),
       ),
@@ -427,7 +429,23 @@ test('a client that disconnects mid-stream stops the upstream read', async (t) =
     request.on('error', reject);
   });
 
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  // Node/Web stream cancellation can finish after the client's socket closes.
+  // Observe that cleanup instead of sampling an in-flight chunk after a sleep.
+  let releaseDeadline;
+  try {
+    await Promise.race([
+      upstreamReleased.promise,
+      new Promise((_, reject) => {
+        releaseDeadline = setTimeout(
+          () =>
+            reject(new Error('The upstream did not release after disconnect')),
+          550,
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(releaseDeadline);
+  }
   const afterDisconnect = produced;
   await new Promise((resolve) => setTimeout(resolve, 400));
   // The point: the camera host is no longer being read from. Without the

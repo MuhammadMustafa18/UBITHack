@@ -317,6 +317,23 @@
     "runtime": "node",
     "exports": ["./server/providers/openai"],
     "modules": [
+      "server/providers/agahiCopilot.js",
+      "server/providers/agahiGrid.js",
+      "src/intelligence/grounding.js",
+      "src/intelligence/scoring.js",
+      "src/intelligence/gridStore.js",
+      "src/intelligence/queries.js",
+      "src/intelligence/advisory.js",
+      "src/tools/functions.js",
+      "src/tools/queries/climate.js",
+      "src/tools/catalog.js",
+      "src/tools/schema.js",
+      "src/tools/views.js",
+      "src/tools/area.js",
+      "src/view/index.js",
+      "src/data/layerState.js",
+      "src/data/idSwitches.js",
+      "src/data/layerStateTokenReservations.json",
       "src/i18n/marker.js",
       "src/hudLayoutPolicy.js",
       "server/providers/common/rate-limit.js",
@@ -1645,6 +1662,19 @@
       "./standalone/catalog"
     ],
     "modules": [
+      "src/intelligence/gridLayer.js",
+      "src/intelligence/gridStore.js",
+      "src/intelligence/scoring.js",
+      "src/intelligence/queries.js",
+      "src/intelligence/dashboardPanel.js",
+      "src/intelligence/advisory.js",
+      "src/intelligence/copilotPanel.js",
+      "src/intelligence/offlineCopilot.js",
+      "src/intelligence/cellCard.js",
+      "src/tools/queries/climate.js",
+      "src/tools/views.js",
+      "src/ui/commandDashboard.js",
+      "src/overlays/entityWorldText.js",
       "src/layers/pakistanLayers.js",
       "src/simulation/corridorResponse.js",
       "src/simulation/countryThreatPolygons.js",
@@ -1665,7 +1695,6 @@
       "src/tools/schema.js",
       "src/ui/googleMapsUI.js",
       "src/ui/rescueDashboard.js",
-      "src/services/supabaseClient.js",
       "src/ui/placeNames.js",
       "src/cyberSonarScene.js",
       "src/cyberSonar.js",
@@ -2503,7 +2532,9 @@
       "src/layers/airQuality/index.js",
       "src/layers/airQuality/model.js",
       "src/layers/airQuality/source.js",
-      "src/ui/statusText.js"
+      "src/ui/statusText.js",
+      "src/ui/mapNavigation.js",
+      "src/simulation/exerciseSession.js"
     ],
     "external": [
       "hls.js",
@@ -2514,8 +2545,7 @@
       "pbf",
       "satellite.js",
       "mapillary-js",
-      "@jtarrio/webrtlsdr",
-      "@supabase/supabase-js"
+      "@jtarrio/webrtlsdr"
     ]
   },
   "application-catalog": {

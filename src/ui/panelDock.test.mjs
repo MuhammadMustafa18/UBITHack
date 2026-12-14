@@ -495,6 +495,23 @@ test('a live window resize shrinks a floating window larger than the viewport', 
 
 const DOCK = { left: 300, top: 820, right: 1140, bottom: 882 };
 
+test('a restored floating window keeps its header below the Agaahi toolbar', () => {
+  const f = fixture();
+  try {
+    const shell = portableShell(f, {
+      stored: { 'cctv-panel': { left: 100, top: 6 } },
+      obstacles: { 'cd-header': { left: 0, top: 0, right: 1440, bottom: 52 } },
+    });
+    const { panel } = shell['cctv-panel'];
+    assert.equal(panel.style.top, '58px');
+    panel.style.top = '6px';
+    window.dispatchEvent(new Event('resize'));
+    assert.equal(panel.style.top, '58px');
+  } finally {
+    f.restore();
+  }
+});
+
 test('a floating header never lands under the command dock or voice pill', () => {
   const f = fixture();
   try {

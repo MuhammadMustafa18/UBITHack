@@ -24,10 +24,17 @@ const NO_DATA = 'no data';
 const TOP_N = 10;
 
 const esc = (value) =>
-  String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
+  );
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
-const fmtInt = (x) => (isNum(x) ? Math.round(x).toLocaleString('en-US') : NO_DATA);
+const fmtInt = (x) =>
+  isNum(x) ? Math.round(x).toLocaleString('en-US') : NO_DATA;
 const fmtPct = (x) => (isNum(x) ? `${Math.round(x * 100)}%` : NO_DATA);
 
 function kpisOf(summary, grid) {
@@ -36,17 +43,33 @@ function kpisOf(summary, grid) {
   const cellKm = isNum(grid?.cellDeg) ? (grid.cellDeg * 111).toFixed(1) : null;
   return [
     ['Cells', fmtInt(summary.cells), cellKm ? `(${cellKm} km cells)` : ''],
-    ['High + elevated', summary.cells ? `${Math.round((highElev / summary.cells) * 100)}%` : NO_DATA, `(${fmtInt(highElev)} cells)`],
+    [
+      'High + elevated',
+      summary.cells
+        ? `${Math.round((highElev / summary.cells) * 100)}%`
+        : NO_DATA,
+      `(${fmtInt(highElev)} cells)`,
+    ],
     ['Population in high band', fmtInt(summary.popByBand?.high), '(est.)'],
     ['Mean coverage', fmtPct(summary.coverageMean), '(valid data)'],
   ];
 }
 
-const ICON_RISK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V6l-9-4zm0 2.2 7 3.1V12c0 4-2.9 7.9-7 9-4.1-1.1-7-5-7-9V7.3l7-3.1zM11 7h2v6h-2V7zm0 8h2v2h-2v-2z"/></svg>';
-const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>';
-const ICON_PRINT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>';
-const ICON_CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"/></svg>';
-const LEGEND_BANDS = ['high', 'elevated', 'moderate', 'low', 'insufficient_data'];
+const ICON_RISK =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V6l-9-4zm0 2.2 7 3.1V12c0 4-2.9 7.9-7 9-4.1-1.1-7-5-7-9V7.3l7-3.1zM11 7h2v6h-2V7zm0 8h2v2h-2v-2z"/></svg>';
+const ICON_DOWNLOAD =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>';
+const ICON_PRINT =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>';
+const ICON_CHEVRON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"/></svg>';
+const LEGEND_BANDS = [
+  'high',
+  'elevated',
+  'moderate',
+  'low',
+  'insufficient_data',
+];
 
 function sourcesOf(grid) {
   return Object.entries(grid.sources || {}).map(([key, src]) => {
@@ -58,10 +81,15 @@ function sourcesOf(grid) {
 }
 
 function advisoryHtml(adv, lang) {
-  const attrs = lang === 'ur' ? ` dir="rtl" lang="ur" style="font-family:${URDU_FONTS}"` : ' dir="ltr" lang="en"';
+  const attrs =
+    lang === 'ur'
+      ? ` dir="rtl" lang="ur" style="font-family:${URDU_FONTS}"`
+      : ' dir="ltr" lang="en"';
   return `<section class="adv"${attrs}><h3>${esc(adv.title)}</h3><ul>${adv.lines
     .map((l) => `<li>${esc(l)}</li>`)
-    .join('')}</ul>${adv.note ? `<p class="note">${esc(adv.note)}</p>` : ''}</section>`;
+    .join(
+      '',
+    )}</ul>${adv.note ? `<p class="note">${esc(adv.note)}</p>` : ''}</section>`;
 }
 
 function buildBriefing({ entry, grid, summary, top, today }) {
@@ -73,7 +101,8 @@ function buildBriefing({ entry, grid, summary, top, today }) {
     )
     .join('');
   const hazardRows = HAZARDS.map(
-    (h) => `<tr><td>${esc(HAZARD_LABELS[h])}</td><td>${esc(isNum(summary.hazardMeans?.[h]) ? summary.hazardMeans[h] : NO_DATA)}</td></tr>`,
+    (h) =>
+      `<tr><td>${esc(HAZARD_LABELS[h])}</td><td>${esc(isNum(summary.hazardMeans?.[h]) ? summary.hazardMeans[h] : NO_DATA)}</td></tr>`,
   ).join('');
   const kpiRows = kpisOf(summary, grid)
     .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`)
@@ -123,6 +152,7 @@ export class RiskDashboardPanel {
     this.container = document.createElement('div');
     this.container.id = 'agahi-dashboard-panel';
     this.container.className = 'agahi-dash hidden';
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     this.container.innerHTML = `
       <div class="agahi-dash-header">
         <span class="agahi-dash-icon">${ICON_RISK}</span>
@@ -212,8 +242,7 @@ export class RiskDashboardPanel {
     if (act === 'close') {
       if (this.docked && !this.visible) this.show();
       else this.hide();
-    }
-    else if (act === 'hazard') {
+    } else if (act === 'hazard') {
       this._hazard = el.dataset.value;
       this._render();
     } else if (act === 'lang') {
@@ -233,7 +262,9 @@ export class RiskDashboardPanel {
       top: rankCells(this._grid, { hazard: 'composite', limit: TOP_N }),
       today,
     });
-    const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    const url = URL.createObjectURL(
+      new Blob([html], { type: 'text/html;charset=utf-8' }),
+    );
     const a = document.createElement('a');
     a.href = url;
     a.download = `agahi-${this._aoi}-${today}.html`;
@@ -246,15 +277,25 @@ export class RiskDashboardPanel {
   _render() {
     const scrollTop = this.body.scrollTop;
     const pipeline = this._grid?.pipeline;
-    this.badge.textContent = pipeline ? PIPELINE_LABELS[pipeline] || pipeline : '';
-    this.badge.classList.toggle('agahi-dash-badge-fallback', pipeline === 'openmeteo');
+    this.badge.textContent = pipeline
+      ? PIPELINE_LABELS[pipeline] || pipeline
+      : '';
+    this.badge.classList.toggle(
+      'agahi-dash-badge-fallback',
+      pipeline === 'openmeteo',
+    );
     this.badge.hidden = !pipeline;
 
-    const select = `<label class="agahi-dash-aoi"><span>Area of interest</span><select class="agahi-dash-select" data-act="aoi">${
-      (this._aois.length ? this._aois : [{ aoi: this._aoi, name: this._aoi }])
-        .map((a) => `<option value="${esc(a.aoi)}"${a.aoi === this._aoi ? ' selected' : ''}>${esc(a.name || a.aoi)}</option>`)
-        .join('')
-    }</select></label>`;
+    const select = `<label class="agahi-dash-aoi"><span>Area of interest</span><select class="agahi-dash-select" data-act="aoi">${(this
+      ._aois.length
+      ? this._aois
+      : [{ aoi: this._aoi, name: this._aoi }]
+    )
+      .map(
+        (a) =>
+          `<option value="${esc(a.aoi)}"${a.aoi === this._aoi ? ' selected' : ''}>${esc(a.name || a.aoi)}</option>`,
+      )
+      .join('')}</select></label>`;
 
     let content;
     if (this._error) {
@@ -278,7 +319,8 @@ export class RiskDashboardPanel {
       .join('');
 
     const legend = LEGEND_BANDS.map(
-      (b) => `<span class="agahi-dash-legend-item"><i class="agahi-dash-swatch agahi-dash-band-${b}"></i>${esc(BAND_LABELS[b])}</span>`,
+      (b) =>
+        `<span class="agahi-dash-legend-item"><i class="agahi-dash-swatch agahi-dash-band-${b}"></i>${esc(BAND_LABELS[b])}</span>`,
     ).join('');
 
     const bars = HAZARDS.map((h) => {
@@ -318,7 +360,10 @@ export class RiskDashboardPanel {
     const col = (adv, l) =>
       `<div class="agahi-dash-adv-col${this._lang === l ? ' is-primary' : ''}${l === 'ur' ? ' agahi-dash-adv-ur' : ''}" dir="${l === 'ur' ? 'rtl' : 'ltr'}" lang="${l}"><ul>${adv.lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul></div>`;
     const note = this._lang === 'ur' ? ur.note : en.note;
-    const hazardName = this._hazard === 'composite' ? 'composite' : HAZARD_LABELS[this._hazard].toLowerCase();
+    const hazardName =
+      this._hazard === 'composite'
+        ? 'composite'
+        : HAZARD_LABELS[this._hazard].toLowerCase();
 
     return `
       <div class="agahi-dash-kpis">${kpis}</div>

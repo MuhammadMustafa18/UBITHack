@@ -1,13 +1,17 @@
 import { advisory } from './advisory.js';
 
 const escapeHtml = (value) =>
-  String(value ?? '').replace(/[&<>"']/g, (ch) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[ch]);
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[ch],
+  );
 
 const HAZARD_ROWS = [
   ['flood', 'Flood'],
@@ -36,21 +40,27 @@ const METRICS = [
   ['pop', 'Population', '', 0],
 ];
 
-const bandKey = (band) => (band === 'insufficient_data' ? 'nodata' : band || 'nodata');
+const bandKey = (band) =>
+  band === 'insufficient_data' ? 'nodata' : band || 'nodata';
 
 const bandLabel = (band) =>
-  band === 'insufficient_data' || !band ? 'No data' : band.charAt(0).toUpperCase() + band.slice(1);
+  band === 'insufficient_data' || !band
+    ? 'No data'
+    : band.charAt(0).toUpperCase() + band.slice(1);
 
 const formatMetric = (value, unit, digits, pipeline) => {
   if (value === null || value === undefined) return 'no data';
-  if (digits === 'raw') return `${value} ${pipeline === 'openmeteo' ? 'µg/m³' : 'mol/m²'}`;
+  if (digits === 'raw')
+    return `${value} ${pipeline === 'openmeteo' ? 'µg/m³' : 'mol/m²'}`;
   return `${Number(value).toLocaleString('en', { maximumFractionDigits: digits })}${unit}`;
 };
 
 const sourcesList = (sources) => {
-  if (Array.isArray(sources)) return sources.map((s) => (typeof s === 'string' ? s : s.dataset));
-  return Object.entries(sources || {}).map(([key, s]) =>
-    `${key}: ${s?.dataset ?? ''}${s?.window ? ` (${s.window})` : ''}`,
+  if (Array.isArray(sources))
+    return sources.map((s) => (typeof s === 'string' ? s : s.dataset));
+  return Object.entries(sources || {}).map(
+    ([key, s]) =>
+      `${key}: ${s?.dataset ?? ''}${s?.window ? ` (${s.window})` : ''}`,
   );
 };
 
@@ -63,7 +73,14 @@ const hazardBar = (key, label, score) => {
   </div>`;
 };
 
-const bandOf = (score) => (score >= 70 ? 'high' : score >= 45 ? 'elevated' : score >= 25 ? 'moderate' : 'low');
+const bandOf = (score) =>
+  score >= 70
+    ? 'high'
+    : score >= 45
+      ? 'elevated'
+      : score >= 25
+        ? 'moderate'
+        : 'low';
 
 export function renderCellCard(explain, { lang = 'en', onAdvisory } = {}) {
   const root = document.createElement('div');
@@ -72,7 +89,10 @@ export function renderCellCard(explain, { lang = 'en', onAdvisory } = {}) {
   const hasScore = Number.isFinite(composite.score);
   const hazards = explain.hazards || {};
   const metrics = explain.metrics || {};
-  const hasMetrics = METRICS.some(([key]) => metrics[key] !== null && metrics[key] !== undefined);
+  const hasMetrics = METRICS.some(
+    ([key]) => metrics[key] !== null && metrics[key] !== undefined,
+  );
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   root.innerHTML = `
     <div class="agahi-grid-card-head">
       <div>
@@ -88,14 +108,17 @@ export function renderCellCard(explain, { lang = 'en', onAdvisory } = {}) {
     <div class="agahi-grid-section-title">Metrics</div>
     <div class="agahi-grid-section agahi-grid-metrics">${
       hasMetrics
-        ? METRICS.map(([key, label, unit, digits]) =>
-            `<div class="agahi-grid-metric"><span>${label}</span><span>${escapeHtml(formatMetric(metrics[key], unit, digits, explain.pipeline))}</span></div>`,
+        ? METRICS.map(
+            ([key, label, unit, digits]) =>
+              `<div class="agahi-grid-metric"><span>${label}</span><span>${escapeHtml(formatMetric(metrics[key], unit, digits, explain.pipeline))}</span></div>`,
           ).join('')
         : '<div class="agahi-grid-muted">No data</div>'
     }</div>
     <div class="agahi-grid-note">Air values are column densities: a relative indicator, not ground concentration.</div>
     <div class="agahi-grid-section-title">Sources</div>
-    <ul class="agahi-grid-sources">${sourcesList(explain.sources).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+    <ul class="agahi-grid-sources">${sourcesList(explain.sources)
+      .map((s) => `<li>${escapeHtml(s)}</li>`)
+      .join('')}</ul>
     <div class="agahi-grid-actions">
       <button type="button" class="agahi-grid-btn" data-lang="en">Advisory EN</button>
       <button type="button" class="agahi-grid-btn" data-lang="ur">اردو</button>
@@ -113,9 +136,11 @@ export function renderCellCard(explain, { lang = 'en', onAdvisory } = {}) {
     out.classList.remove('agahi-grid-hidden');
     onAdvisory?.(result, target);
   };
-  root.querySelectorAll('.agahi-grid-btn').forEach((btn) =>
-    btn.addEventListener('click', () => show(btn.dataset.lang)),
-  );
+  root
+    .querySelectorAll('.agahi-grid-btn')
+    .forEach((btn) =>
+      btn.addEventListener('click', () => show(btn.dataset.lang)),
+    );
   if (lang === 'ur') show('ur');
   return root;
 }

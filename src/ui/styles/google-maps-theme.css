@@ -29,7 +29,8 @@
   --cohere-muted-slate: #93939f;
 
   --font-display: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --radius-pill: 32px;
@@ -46,22 +47,21 @@
 #command-dock,
 #style-indicator,
 #intel-hud,
-#right-context-rail,
+body:not(.cd-tools-open) #right-context-rail,
 #military-awareness-panel,
-#pp-toggles,
-#global-context-panel,
-#weather-panel,
-#recent-imagery-panel,
+body:not(.cd-tools-open) #pp-toggles,
+body:not(.cd-tools-open) #global-context-panel,
+body:not(.cd-tools-open) #weather-panel,
+body:not(.cd-tools-open) #recent-imagery-panel,
 #cockpit-hud,
 .hud-classification,
 #global-loading-status,
 #traffic-sync-chip,
 #cctv-sync-chip,
 .flight-contact-window,
-#world-overlay-root,
 #left-panel-stack,
 #key-setup-chip,
-#display-controls,
+body:not(.cd-tools-open) #display-controls,
 #tracked-readout,
 #detection-overlay,
 #detection-canvas {
@@ -138,7 +138,9 @@
   border: 1px solid var(--cohere-hairline);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   box-sizing: border-box;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .gmaps-search-box:focus-within {
@@ -158,7 +160,9 @@
   border-radius: 50%;
   color: var(--cohere-slate);
   padding: 0;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .gmaps-icon-btn:hover {
@@ -209,7 +213,9 @@
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .gmaps-directions-btn:hover {
@@ -370,7 +376,9 @@
   max-height: calc(100vh - 110px);
   background: var(--cohere-white);
   border-radius: var(--radius-card);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04);
   border: 1px solid var(--cohere-hairline);
   z-index: 1001;
   display: flex;
@@ -489,14 +497,19 @@
   max-height: calc(100vh - 96px);
   background: var(--cohere-white);
   border-radius: var(--radius-card);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--cohere-hairline);
   z-index: 1001;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   animation: gmapsCardEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  transition: max-height 0.2s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s ease, opacity 0.15s ease;
+  transition:
+    max-height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.2s ease,
+    opacity 0.15s ease;
 }
 
 .gmaps-dropdown-card.sim-dialog-mode {
@@ -825,10 +838,14 @@
   border-radius: 14px;
   padding: 14px 16px;
   color: #ffffff;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 119, 89, 0.35);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(255, 119, 89, 0.35);
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.1s ease-out;
+  transition:
+    opacity 0.15s ease,
+    transform 0.1s ease-out;
   animation: gmapsCardEnter 0.16s ease-out;
 }
 
@@ -1383,22 +1400,22 @@
 }
 
 /* Distinct color markers for magnitude severity */
-#flood-sim-dock .sim-chip-pill[data-magnitude="moderate"].active {
+#flood-sim-dock .sim-chip-pill[data-magnitude='moderate'].active {
   background: #0284c7;
   border-color: #38bdf8;
 }
 
-#flood-sim-dock .sim-chip-pill[data-magnitude="high"].active {
+#flood-sim-dock .sim-chip-pill[data-magnitude='high'].active {
   background: #d97706;
   border-color: #fbbf24;
 }
 
-#flood-sim-dock .sim-chip-pill[data-magnitude="very_high"].active {
+#flood-sim-dock .sim-chip-pill[data-magnitude='very_high'].active {
   background: #dc2626;
   border-color: #f87171;
 }
 
-#flood-sim-dock .sim-chip-pill[data-magnitude="super_flood"].active {
+#flood-sim-dock .sim-chip-pill[data-magnitude='super_flood'].active {
   background: #7c3aed;
   border-color: #c084fc;
 }
@@ -1416,13 +1433,17 @@
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(0, 0, 0, 0.35);
   padding: 16px 18px;
   pointer-events: none;
   font-family: var(--font-body);
   color: #ffffff;
   animation: threatTooltipEnter 0.15s cubic-bezier(0, 0, 0.2, 1);
-  transition: top 0.05s ease, left 0.05s ease;
+  transition:
+    top 0.05s ease,
+    left 0.05s ease;
 }
 
 .threat-polygon-tooltip.hidden {
@@ -2388,7 +2409,9 @@
 }
 
 .urdu-col .advisory-text {
-  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', Tahoma, sans-serif;
+  font-family:
+    'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Urdu Typesetting', Tahoma,
+    sans-serif;
   font-size: 16px;
   line-height: 1.8;
   color: #17171c;
@@ -2494,7 +2517,10 @@
 
 /* Simulation Dock minimization */
 #flood-sim-dock {
-  transition: max-height 0.2s cubic-bezier(0.16, 1, 0.3, 1), padding 0.18s ease, transform 0.2s ease;
+  transition:
+    max-height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.18s ease,
+    transform 0.2s ease;
 }
 
 #flood-sim-dock.sim-dock-minimized {
@@ -2857,7 +2883,9 @@
   border-color: rgba(239, 68, 68, 0.4);
   background: rgba(239, 68, 68, 0.12);
 }
-.rescue-stat-pill.p1 .num { color: #fca5a5; }
+.rescue-stat-pill.p1 .num {
+  color: #fca5a5;
+}
 
 .rescue-main-layout {
   display: grid;
@@ -3160,4 +3188,204 @@
 .detail-secondary-dispatch-btn:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: #ffffff;
+}
+
+#sim-operations > summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  font: 600 14px var(--font-body);
+  color: var(--cohere-green);
+}
+@media (max-width: 640px) {
+  .gmaps-nav-capsule {
+    right: 8px;
+    bottom: 40px;
+    gap: 6px;
+    flex-direction: row;
+    max-width: calc(100vw - 16px);
+  }
+  .gmaps-nav-group {
+    flex-direction: row;
+  }
+  .gmaps-nav-btn {
+    width: 38px;
+    height: 42px;
+  }
+  .gmaps-nav-divider {
+    width: 1px;
+    height: 24px;
+    margin: auto 0;
+  }
+}
+
+/* Map layers use the dashboard's existing white card and pill controls. */
+.gmaps-layers-widget {
+  position: absolute;
+  bottom: 24px;
+  left: 18px;
+  z-index: 1200;
+  font-family: var(--font-body);
+  color: var(--cohere-ink);
+}
+.gmaps-layers-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--cohere-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--cohere-white);
+  color: var(--cohere-green);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+.gmaps-layers-menu {
+  position: absolute;
+  left: 0;
+  bottom: 56px;
+  width: min(330px, calc(100vw - 36px));
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+  padding: 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--cohere-hairline);
+  border-radius: var(--radius-card);
+  background: var(--cohere-white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+.layers-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.layers-types-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.layer-type-opt {
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid var(--cohere-hairline);
+  border-radius: var(--radius-md);
+  background: white;
+  color: var(--cohere-ink);
+  font: 500 12px var(--font-body);
+  cursor: pointer;
+}
+.layer-type-opt.active {
+  background: var(--cohere-pale-green);
+  border-color: var(--cohere-green);
+}
+.layers-divider {
+  height: 1px;
+  background: var(--cohere-hairline);
+  margin: 18px 0;
+}
+.layer-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.layer-toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cohere-green);
+  flex-shrink: 0;
+}
+.gmaps-layers-widget :focus-visible {
+  outline: 3px solid var(--cohere-action-blue);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .gmaps-layers-widget {
+    left: 8px;
+    bottom: 100px;
+  }
+  .gmaps-layers-menu {
+    max-height: calc(100dvh - 240px);
+  }
+}
+
+#sim-operations > summary {
+  color: var(--cohere-coral-soft);
+}
+@media (max-width: 640px) {
+  .gmaps-bottom-status {
+    display: none;
+  }
+  .tactical-ai-root {
+    right: 8px;
+    bottom: 100px;
+  }
+  #flood-sim-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 160px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 290px);
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  #flood-sim-dock .sim-header,
+  #flood-sim-dock .sim-controls-row,
+  #flood-sim-dock .sim-scale-tabs,
+  #flood-sim-dock .res-defense-stats-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #flood-sim-dock .sim-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #flood-sim-dock .sim-tel-val {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #flood-sim-dock .sim-timeline-wrap {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  #flood-sim-dock .res-dispatch-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #flood-sim-dock .res-defense-header,
+  #flood-sim-dock .res-target-meta-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  #tactical-ai-root {
+    right: 8px;
+    bottom: 100px;
+  }
+  .gmaps-top-container {
+    left: 8px;
+    right: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gmaps-search-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .gmaps-filter-bar {
+    width: calc(100% - 56px);
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .gmaps-top-right {
+    flex-shrink: 0;
+  }
 }

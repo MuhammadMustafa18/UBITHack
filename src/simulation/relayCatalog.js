@@ -1,6 +1,7 @@
 export const RELAY_CATALOG = {
   markers: { en: 'EXERCISE', ur: 'مشق' },
   reviewed: { en: true, ur: false },
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   status: {
     observed_exceed: {
       en: 'River level above a warning threshold has been reported on the {river}.',

@@ -1,178 +1,85 @@
-<div align="center">
+# FloodTrace Pakistan / Agaahi
 
-# 🌊 FloodTrace Pakistan (Agahi Intelligence Digital Twin)
-### 3D Climate Forensics, Predictive Inundation Analytics & AI Rescue Command Twin
+FloodTrace Pakistan / Agaahi is an interactive proof of concept for exploring modeled floods and practicing response decisions in Pakistan. It connects **modeled hazard → affected location → fictional incident → reviewed priority → simulated response**.
 
-**Built for UBITHack · Powered by CesiumJS 3D Photorealistic Geospatial Engine & Gemini AI**
 
-*A unified disaster response platform for Pakistan: combining high-resolution 3D terrain, hydrological physics simulation, grid-level multi-hazard risk models, live citizen distress dispatch, and AI rescue resource defense.*
+The dashboard combines 3D maps, Agaahi risk grids, copilot tools and a simulated rescue exercise.
 
-[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?logo=vite)](https://vitejs.dev/)
-[![CesiumJS](https://img.shields.io/badge/CesiumJS-3D_Geospatial-0052cc)](https://cesium.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-Live_SOS_Registry-3ECF8E?logo=supabase)](https://supabase.com/)
-[![Google Gemini](https://img.shields.io/badge/AI-Gemini_%26_Claude-8E75C4)](https://deepmind.google/technologies/gemini/)
+## From hazard to a reviewed response
 
-</div>
+The idea behind the prototype is to make each decision visible: explore a hazard, understand a reported need, review the priority, and approve a response within a limited resource pool. The map supplies context; the operator retains the allocation decision.
 
----
+```mermaid
+flowchart TB
+  Scenario["Choose a flood scenario, severity and timeline"] --> Map["Explore the modeled flood on the 3D map"]
+  Grid[("Bundled risk grids")] --> Map
+  Providers["Optional provider APIs"] -. "Geographical context" .-> Map
+  Map -->|Open Rescue| Report["Review a fictional incident and its coordinates"]
+  AI["Optional configured AI"] -. "Suggested fields for operator review" .-> Report
+  Report --> Priority["Explainable, rule-based priority"]
+  Map -. "Shared scenario context" .-> Priority
+  Priority --> Check{"Coordinates, access and resources checked?"}
+  Check -->|Blocked or incomplete| Report
+  Check -->|Ready| Approval["Operator approves simulated dispatch"]
+  Approval --> Reserve["Reserve a unit and personnel from the shared pool"]
+  Reserve --> Travel["Simulated map movement, then ON SCENE"]
+  Travel --> Complete["Operator confirms completion and releases the unit"]
+  Complete -. "Resources available for the next incident" .-> Check
 
-## 🌟 Executive Summary
-
-**FloodTrace Pakistan** provides provincial and national disaster authorities (NDMA, PDMA, Rescue 1122), field commanders, and vulnerable citizens with a real-time, 3D geospatial intelligence platform. 
-
-Rather than relying on fragmented, delayed satellite feeds or coarse national averages, FloodTrace synthesizes **Earth Observation data, hydrological physics, real-time weather streams, and live citizen SOS beacons** into a unified, actionable operating picture.
-
----
-
-## 🚀 Key Systems & Architecture
-
-```
-                                    +-----------------------------------------+
-                                    |       EARTH OBSERVATION & SENSORS       |
-                                    | Sentinel-1 SAR · OpenMeteo · River Data |
-                                    +--------------------+--------------------+
-                                                         |
-                                                         v
-                                    +-----------------------------------------+
-                                    |         AGAHI CLIMATE INTELLIGENCE      |
-                                    |  Grid-level composite & hazard scoring  |
-                                    +--------------------+--------------------+
-                                                         |
-                         +-------------------------------+-------------------------------+
-                         |                                                               |
-                         v                                                               v
-+-------------------------------------------------+             +-------------------------------------------------+
-|             DISASTER FORECAST ENGINE            |             |         EMERGENCY RESCUE & TRIAGE CENTER        |
-|  - Continuous Multi-Scale (Minute to Weekly)    |             |  - Citizen Distress Messaging (Web / Mobile)    |
-|  - 5 Real-world Pakistan Scenarios              |             |  - 1-Click GPS Lock & Supabase Emergency Queue  |
-|  - Downstream Risk Polygons & Dam Deficits      |             |  - P1-P4 AI Life-Threat Triage & Flotilla Route |
-+-------------------------------------------------+             +-------------------------------------------------+
-                         |                                                               |
-                         +-------------------------------+-------------------------------+
-                                                         |
-                                                         v
-                                    +-----------------------------------------+
-                                    |        3D DIGITAL TWIN & COMMAND        |
-                                    |   CesiumJS 3D photorealistic globe UI   |
-                                    |   Gemini-styled minimal white cockpit   |
-                                    +-----------------------------------------+
+  classDef context fill:#e8f0fe,stroke:#5578a8,color:#172b4d;
+  classDef decision fill:#fff3d6,stroke:#a47722,color:#3d2b08;
+  class Grid,Providers,AI context;
+  class Check,Approval,Complete decision;
 ```
 
----
+The browser's [exercise session](src/simulation/exerciseSession.js) shares scenario and resource state between the map and Rescue. [Priority rules](src/simulation/rescueAllocation.js) explain the reviewed need; the [resource simulation](src/simulation/resourceDefenseGame.js) owns reservations, movement and release. Optional AI can suggest fields, but does not approve incident dispatch. Reports and assignments remain in the current tab; refreshing resets the exercise.
 
-## 🌊 1. Disaster Forecast Engine & Inundation Forensics
+## Try the demonstration
 
-Simulates flood propagation across the complex topography of the Indus River Basin, northern gorges, and coastal delta:
+Use Node 24.14 or newer; the allocation gates require Node 24. Run `npm install` and `npm run dev -- --host 127.0.0.1 --port 4173`, then open `http://127.0.0.1:4173`.
 
-- **Continuous Multi-Scale Simulation:** Infinite, uncapped flood flow across **Minute-by-Minute**, **Hourly**, **Daily**, and **Weekly** scales with seamless timeline scrubbing.
-- **5 Authentic Pakistan Disaster Scenarios:**
-  1. **Glacier GLOF Breach:** High-altitude Shisper / Hunza glacial outburst surge into Karakoram gorges.
-  2. **Transboundary Release:** Sudden discharge from Chenab / Sutlej border dams.
-  3. **Koh-e-Suleman Hill Torrents:** Flash torrent surge cutting off Rajanpur and Dera Ghazi Khan.
-  4. **Super Flood Inundation:** Kabul–Indus confluence overflow with levee breaches threatening Nowshera and Charsadda.
-  5. **Arabian Sea Cyclone Surge:** Coastal storm surge inundating Thatta, Badin, and Karachi littoral zones.
-- **Dynamic Magnitude Scaling:** 4 severity grades (Moderate 0.5x, High 1.0x, Very High 1.6x, Super Flood 2.6x) dynamically scaling cusecs discharge, stage elevation (+m), and lateral breach radius.
-- **Predictive Breach Polygons & Downstream Impact:** Real-time projected wavefront polygons forecasting downstream inundation ETAs and arrival windows.
-- **National Demographic & Threat Tiers:** Pakistan segmented into 19 contiguous regional sectors classified into 5 threat levels (Critical Inundation, High Threat, Moderate Watch, Low Advisory, Secure Staging), detailing total population, age demographic breakdown (children, adults, elderly), and local rescue inventories.
+- `/` opens the welcome screen without initializing the globe.
+- `/map` opens the existing map dashboard. Choose **Scenario**, launch a scenario and use playback or the timeline.
+- `/rescue` opens an independent practice exercise. From the map it shares the active scenario and resource pool; returning preserves the map URL and running simulation.
+- Existing root URLs with query parameters or a shared hash continue to open the map. Embedded views remain map entries.
 
----
+Use fictional information in reports. Reports, priorities and assignments are kept in the current tab; reloading resets the exercise. No practice action contacts NDMA, Rescue 1122 or another responder. Unknown locations can be triaged, but require verified coordinates before simulated dispatch.
 
-## 🌡️ 2. Agahi Climate Risk Intelligence & Copilot
+The welcome and rescue screens extend the current map dashboard’s dark neutral surfaces, restrained borders, typography and controls. Operations starts collapsed. Population and resource entities are created only when enabled. Navigation buttons adjust around the inspected map point and respect camera input and distance limits. Basemap state comes from the map controller, including provider availability and fallback.
 
-Grid-level multi-hazard risk engine modeled after Pakistan's vulnerability hotspots:
+## Scope and limitations
 
-- **6 Hazard Dimensions:** Composite Risk, Flood Exposure, Land Surface Temperature (Heat), Terrain & Drainage Slope, Air Quality (NO₂/Aerosols), and Vegetation NDVI trends.
-- **Areas of Interest (AOIs):** Granular grid risk profiles computed for **Sukkur**, **Karachi**, and **Swat–Kabul**.
-- **Evidence-Based Grounding:** The AI copilot never invents numbers; answers cite deterministic engine calculations with bilingual advisories (English & Urdu).
-- **Automated Open-Meteo Pipelines:** Regenerate live grid facts with keyless telemetry scripts in `pipeline/agahi/`.
+Modeled hazard → affected location → fictional incident → reviewed priority → simulated response. This is an interactive proof of concept, not validated forecasting or operational emergency infrastructure. Reports remain in the current tab. No practice action contacts real responders. Unknown locations require verified coordinates before simulated dispatch.
 
----
+Optional remote AI is disabled without explicitly configured credentials; local planning remains available. The historical provider credential was removed from current source. Its owner should revoke it; history has not been rewritten.
 
-## 🚨 3. Citizen SOS Beacon & Emergency Rescue Center (`/rescue`)
+The existing Agaahi intelligence system remains available through Risk Intel and Copilot. Pipeline documentation is in [pipeline/agahi/README.md](pipeline/agahi/README.md); provenance and limitations remain in [DATA_SOURCES.md](DATA_SOURCES.md) and the intelligence panels. Risk scores and resource/travel estimates require independent evaluation before operational use.
 
-A citizen-to-command dispatch bridge styled after modern Gemini design principles:
+## How the 3D map works
 
-- **Starter Portal:** Choose between **[Call for Help (Citizen SOS)]** or **[Command Dashboard]**.
-- **Citizen Web Dispatcher:** Works in any browser (Chrome/mobile) with zero app download:
-  - **1-Click GPS Lock:** Auto-detects device coordinates with fallback to local district pins.
-  - **Conversational Emergency Chat:** Stranded citizens describe rising water, trapped children/elderly, and medical emergencies.
-  - **Real-Time Supabase Sync:** Dispatches distress records to central Supabase table `rescue_requests` with automated local storage failover for offline resilience.
-- **Tactical Rescue Command:**
-  - Automated **P1–P4 AI Urgency Triage** (P1 Critical Life Threat, P2 Medical Urgent, P3 Stranded Group, P4 Food/Water Logistics).
-  - One-click flotilla dispatch for swift-water rescue boats, high-volume dewatering pumps, and Army Aviation medevac.
-  - Conversational **Rescue Intelligence Copilot** with active simulation ID awareness, breach wave ETAs, and asset deficit calculations.
+[CesiumJS](https://cesium.com/platform/cesiumjs/) draws the globe in the browser with WebGL. The default keyless view combines Esri satellite imagery with Re:Earth terrain; imagery tiles and terrain meshes stream in as the camera moves. OSM is an imagery fallback. Configured Google Photorealistic 3D Tiles provide an optional mesh-based view, including buildings where the provider has coverage.
 
----
+The search box, command dashboard and camera buttons are Agaahi's HTML/CSS interface. [Map navigation](src/ui/mapNavigation.js) translates zoom, rotation, tilt and north-reset actions into Cesium camera changes around the inspected location. The **3D** button changes camera tilt; it does not fetch or generate 3D buildings. Flood areas, exercise vehicles and labels are additional overlays. [Scene construction](src/app/scene.js) owns provider selection and [viewer setup](src/app/viewer.js) owns the renderer. See [application construction](docs/APPLICATION.md) for component lifetimes and [code boundaries](docs/CODE-BOUNDARIES.md) for dependency rules.
 
-## 🎮 4. Real-Time Resource Defense Simulation
+## Repository guide
 
-Interactive operational allocation engine:
-- Deploy rescue boats and firetruck pumps to secure vulnerable bunds and populated sectors.
-- Real-time safeguard currency calculations and deficit monitoring.
-- Dynamic vehicle transit routes modeled directly on the 3D globe.
+| Location | What belongs here |
+| --- | --- |
+| `src/entry.js`, `src/main.js` | Welcome/rescue routing and map startup |
+| `src/app/`, `src/standalone/` | Viewer construction, component ownership and default configuration |
+| `src/ui/`, `src/overlays/` | Controls, panels, camera navigation and shared map text |
+| `src/simulation/`, `src/intelligence/` | Modeled scenarios, rescue allocation, risk grids and advisory tools |
+| `src/layers/`, `src/data/`, `src/sources/` | Optional geospatial layers, bundled datasets, source adapters and lifecycle state |
+| `server/` | Local provider APIs, optional AI endpoints and MCP server |
+| `public/`, `config/` | Runtime assets, event data and source configuration |
+| `pipeline/agahi/` | Risk-grid and derived-fact preparation |
+| `scripts/`, `build/`, `tools/` | Build, QA, formatting, boundary checks and integration tooling |
+| `docs/`, `pinokio/`, root deployment files | Architecture, provenance, launcher and deployment instructions |
 
----
+Tests live beside the modules they cover as `*.test.mjs`; they account for many of the source files. `node_modules/`, `dist/` and local cache/evidence folders are generated and ignored by Git. Compatibility facades and the optional non-flood layers retain existing controls and package exports.
 
-## 🛠️ Quick Start & Local Setup
+## Development
 
-### Prerequisites
-- Node.js 20+ or 22+
-- Chrome or any WebGL2-compatible hardware-accelerated browser
+The existing DISPLAY ▸ **Draw** control adds map annotations for review. Areas and routes follow the ground; use Clear to remove annotations.
 
-### Installation
-
-```bash
-# 1. Clone repository
-git clone https://github.com/MuhammadMustafa18/UBITHack.git
-cd UBITHack
-
-# 2. Install dependencies
-npm install
-
-# 3. Start local development server
-npm run dev
-```
-
-Open **`http://localhost:4173`** in your browser.
-
----
-
-## ⚙️ Environment Variables (`.env`)
-
-To enable cloud features, create a `.env` file in the root directory (see `.env.example`):
-
-```bash
-# Supabase Citizen SOS Registry
-VITE_SUPABASE_URL="https://pohmxlkyxljuwizhofzj.supabase.co"
-VITE_SUPABASE_ANON_KEY="sb_publishable_lBbhAhNYIRiJuWzFL0Is-Q_nXU8_XWk"
-
-# LLM Intelligence (Anthropic / OpenAI)
-VITE_ANTHROPIC_BASE_URL="https://token-plan-sgp.xiaomimimo.com/anthropic"
-VITE_ANTHROPIC_AUTH_TOKEN="tp-s6p0t8aywzu6coascjrefmgw5106ddfgs7qgrqe0rcps673o"
-OPENAI_API_KEY="" # Optional: for Agahi serverless copilot
-```
-
----
-
-## 🚢 Production Deployment (Vercel)
-
-FloodTrace is pre-configured for instant deployment on Vercel:
-
-1. Push your repository to GitHub.
-2. Import the project into **Vercel**.
-3. In **Settings ➔ Environment Variables**, add:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_ANTHROPIC_BASE_URL`
-   - `VITE_ANTHROPIC_AUTH_TOKEN`
-4. Click **Deploy**. Build command is `npm run build` and output directory is `dist`.
-
----
-
-## 👥 UBITHack Team & Credits
-
-- **Muhammad Mustafa**
-- **Muhammad Haris**
-- **Aaqib Zahid**
-
-*Special thanks to NDMA, PMD Pakistan, Open-Meteo, Copernicus Sentinel data, and open-source CesiumJS community.*
+Use `npm run build`, `npm test`, `npm run check:boundaries` and the focused browser scripts under `scripts/qa-*.mjs`. Run the development server first. Browser fixture checks isolate external providers and do not measure live tile availability or forecast accuracy.

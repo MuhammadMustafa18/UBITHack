@@ -130,7 +130,7 @@ export function createApplicationViewer({ container, creditContainer }) {
   });
   try {
     viewer.targetFrameRate = 60;
-    viewer.resolutionScale = Math.min(window.devicePixelRatio || 1.0, 1.25);
+    viewer.resolutionScale = 1; // Keep the default CSS-pixel render budget instead of upscaling it by DPR.
     // Before any tile builds a draw command: Cesium's per-vertex model
     // atmosphere fails to LINK on Apple's Metal backend and kills the
     // render loop. See app/atmosphereCompat.js.

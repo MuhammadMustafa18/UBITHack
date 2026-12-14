@@ -89,8 +89,9 @@ body.cd-no-right {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
+  max-width: 190px;
 }
 
 .cd-logo {
@@ -2147,4 +2148,19 @@ body.cd-active.cd-fullmap .cd-modebar .cd-mode:not(.cd-mode-full) {
 
 #first-run-launcher .first-run-suppress input {
   accent-color: #fafafa;
+}
+
+.cd-strip[hidden] { display: none !important; }
+body.cd-active.cd-tools-open #right-context-rail {
+  z-index: 1120;
+}
+body.cd-active.cd-fullmap #right-context-rail { display: none !important; }
+body.cd-ops-collapsed { --cd-strip-h: 0px; --cd-strip-off: 104px; }
+
+body.cd-active #gmaps-layers-menu { left: auto; bottom: auto; }
+@media (max-width: 820px) {
+  body.cd-active #cd-operations:not([hidden]) { display: grid; position: fixed; left: 8px; right: 8px; top: 108px; bottom: 144px; height: auto; grid-template-columns: 1fr; overflow: auto; z-index: 1250; }
+  .cd-header-actions [data-act="operations"] { font-size: 0; padding-inline: 8px; }
+  .cd-header-actions [data-act="operations"]::after { content: 'Ops'; font-size: 12px; }
+  .cd-header .cd-search-slot { flex-basis: 90px; min-width: 70px; }
 }

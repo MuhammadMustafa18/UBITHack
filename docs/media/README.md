@@ -1,4 +1,8 @@
-# README media provenance
+# Historical README media provenance
+
+The promotional captures listed below are not used by the current documentation
+and have been removed from the current tree. This record preserves their ownership,
+permissions and attribution for earlier Git revisions; it does not describe app assets.
 
 ## Capture GIFs
 

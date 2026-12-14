@@ -648,7 +648,7 @@ test('allocation accounting includes Cesium render aliases and excludes QA helpe
   });
 });
 
-test('public transit documentation uses courtesy attribution and the approved ground sentence', () => {
+test('public transit attribution and the demo scope remain explicit', () => {
   const data = readFileSync(
     new URL('../../DATA_SOURCES.md', import.meta.url),
     'utf8',
@@ -673,14 +673,10 @@ test('public transit documentation uses courtesy attribution and the approved gr
     new URL('../../README.md', import.meta.url),
     'utf8',
   );
+  assert.match(readme, /proof of concept/i);
   assert.ok(
     readme.includes(
-      'Twenty layers and map sources. **Eighteen have a keyless path.**',
-    ),
-  );
-  assert.ok(
-    readme.includes(
-      '**Sits on the real ground.** Entity heights are aligned to work with Google 3D tiles, so aircraft park on aprons and cameras stand on street corners instead of floating.',
+      'not validated forecasting or operational emergency infrastructure',
     ),
   );
   assert.doesNotMatch(
